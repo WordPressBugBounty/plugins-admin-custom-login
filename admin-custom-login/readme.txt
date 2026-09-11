@@ -2,8 +2,8 @@
 Contributors: weblizar
 Donate link: https://weblizar.com/
 Tags: admin login page, custom login page, custom admin login, custom login, customize wordpress login page
-Tested up to: 7.0
-Stable tag: 3.6.7
+Tested up to: 7.1
+Stable tag: 3.6.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -182,6 +182,11 @@ Please use WordPress [support forum](http://wordpress.org/support/plugin/admin-c
 
 For more information, see [Weblizar](http://www.weblizar.com/)
 
+
+3.6.8 - [11-09-2026]
+* Fixed: Minor bugs.
+* Tested up to: 7.1
+* Tested up to php 8.5
 
 3.6.7 - [11-06-2026]
 * Fixed: Fixed all warnings on PHP 8.5.

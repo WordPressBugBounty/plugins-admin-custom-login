@@ -834,17 +834,18 @@ function acl_import_settings() {
 		return;
 	}
 
-	list($oteher_extension, $extension) = explode( '.', $_FILES['import_file']['name'] );
+	if ( empty( $_FILES['import_file']['name'] ) || empty( $_FILES['import_file']['tmp_name'] ) ) {
+		wp_die( esc_html__( 'Please upload a file to import', 'admin-custom-login' ) );
+	}
 
-	if ( $extension != 'json' ) {
+	$extension = strtolower( pathinfo( $_FILES['import_file']['name'], PATHINFO_EXTENSION ) );
+
+	if ( 'json' !== $extension ) {
 		wp_die( esc_html__( 'Please upload a valid .json file', 'admin-custom-login' ) );
 	}
 
 	$import_file = $_FILES['import_file']['tmp_name'];
 
-	if ( empty( $import_file ) ) {
-		wp_die( esc_html__( 'Please upload a file to import', 'admin-custom-login' ) );
-	}
 
 	global $wp_filesystem;
 	if ( empty( $wp_filesystem ) ) {
@@ -861,7 +862,7 @@ function acl_import_settings() {
 	$dashboard_status              = isset( $ACL_Settings['dashboard_status'] ) ? $ACL_Settings['dashboard_status'] : '';
 	$top_bg_type                   = isset( $ACL_Settings['top_bg_type'] ) ? $ACL_Settings['top_bg_type'] : 'static-background-image';
 	$top_color                     = isset( $ACL_Settings['top_color'] ) ? $ACL_Settings['top_color'] : '#f9fad2';
-	$top_image                     = isset( $ACL_Settings['top_image'] ) ? $ACL_Settings['top_image'] :
+	$top_image                     = isset( $ACL_Settings['top_image'] ) ? $ACL_Settings['top_image'] : '';
 	$top_cover                     = isset( $ACL_Settings['top_cover'] ) ? $ACL_Settings['top_cover'] : 'yes';
 	$top_repeat                    = isset( $ACL_Settings['top_repeat'] ) ? $ACL_Settings['top_repeat'] : 'repeat';
 	$top_position                  = isset( $ACL_Settings['top_position'] ) ? $ACL_Settings['top_position'] : 'left top';

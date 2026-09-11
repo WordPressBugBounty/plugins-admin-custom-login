@@ -538,9 +538,6 @@ to {
     opacity: 0;
 }
 
-/* Import Outfit Font */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
-
 #wpbody-content {
     padding-bottom: 65px;
     padding-right: 20px;
@@ -617,12 +614,36 @@ to {
     position: absolute !important;
     top: 70px !important;
     left: 0 !important;
+    bottom: 0 !important;
     width: 260px !important;
     min-height: calc(100vh - 70px) !important;
     z-index: 99 !important;
     padding-top: 15px;
+    padding-bottom: 20px !important;
     box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
     transition: all 0.25s ease-in-out !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: #334155 transparent !important;
+}
+
+.navbar-default.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.navbar-default.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.navbar-default.sidebar::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+.navbar-default.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #475569;
 }
 
 #side-menu {
@@ -631,7 +652,7 @@ to {
 }
 
 #side-menu li {
-    margin-bottom: 8px !important;
+    margin-bottom: 6px !important;
 }
 
 #side-menu li a {
@@ -640,12 +661,8 @@ to {
     font-weight: 500 !important;
     padding: 12px 16px !important;
     border-radius: 8px !important;
-    display: grid !important;
-    grid-template-columns: auto 1fr !important;
-    grid-template-rows: auto auto !important;
-    align-items: center !important;
-    column-gap: 12px !important;
-    row-gap: 2px !important;
+    display: block !important;
+    position: relative !important;
     transition: all 0.2s ease-in-out !important;
     background: transparent !important;
     border: none !important;
@@ -666,28 +683,31 @@ to {
 
 /* Sidebar Sub-Menu Titles & subtitle adjustments */
 .sidebar-item-icon {
-    grid-column: 1 !important;
-    grid-row: 1 / span 2 !important;
+    position: absolute !important;
+    left: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
 .sidebar-item-title {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
     font-size: 14px !important;
     font-weight: 600 !important;
     display: block !important;
     margin: 0 !important;
+    padding-left: 42px !important;
     line-height: 1.2 !important;
 }
 
 .sidebar-item-subtitle {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
     display: block !important;
     font-size: 11px !important;
     color: #64748b !important;
     font-weight: 400 !important;
     margin: 0 !important;
+    padding-left: 42px !important;
     line-height: 1.2 !important;
 }
 
@@ -714,21 +734,21 @@ to {
 #side-menu li a:active .sidebar-item-icon,
 #side-menu li a.active .sidebar-item-icon {
     margin-left: 0 !important;
-    transform: none !important;
+    transform: translateY(-50%) !important;
 }
 
 #side-menu li a:hover .sidebar-item-title,
 #side-menu li a:focus .sidebar-item-title,
 #side-menu li a:active .sidebar-item-title,
 #side-menu li a.active .sidebar-item-title {
-    padding-left: 40px !important;
+    padding-left: 42px !important;
 }
 
 #side-menu li a:hover .sidebar-item-subtitle,
 #side-menu li a:focus .sidebar-item-subtitle,
 #side-menu li a:active .sidebar-item-subtitle,
 #side-menu li a.active .sidebar-item-subtitle {
-    padding-left: 40px !important;
+    padding-left: 42px !important;
 }
 
 /* Page wrapper container styled as a master card */
@@ -741,7 +761,9 @@ to {
     background-color: #f8fafc !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 16px !important;
-    min-height: calc(100vh - 110px) !important;
+    display: flow-root !important;
+    min-height: 800px !important;
+    min-height: max(calc(100vh - 110px), 800px) !important;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02) !important;
     box-sizing: border-box !important;
     transition: all 0.25s ease-in-out !important;
@@ -1036,18 +1058,26 @@ to {
 
 /* Responsive Overrides */
 @media (max-width: 991px) {
+    #wrapper {
+        min-height: auto !important;
+    }
+
     .navbar-default.sidebar {
         width: 100%;
         position: relative;
         top: 0;
+        bottom: auto !important;
         height: auto;
+        min-height: auto !important;
         border-right: none;
         border-bottom: 1px solid #1e293b;
+        overflow-y: visible !important;
     }
 
     .page-wrapper {
         margin-left: 0 !important;
         padding: 20px !important;
+        min-height: auto !important;
     }
 }
 
@@ -1094,6 +1124,8 @@ to {
 }
 
 #wrapper.collapsed-sidebar .sidebar-item-icon {
+    position: static !important;
+    transform: none !important;
     margin: 0 auto !important;
 }
 

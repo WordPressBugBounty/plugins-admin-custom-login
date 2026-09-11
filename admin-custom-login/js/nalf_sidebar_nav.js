@@ -31,9 +31,8 @@
 			jQuery(ulid).removeClass('deactive');		
 			jQuery(ulid).addClass('active');
 			
-			jQuery('div.ui-tabs-panel').addClass('deactive');
-			jQuery(add).removeClass('active');
-			jQuery(add).removeClass('deactive');
+			jQuery('div.ui-tabs-panel').addClass('deactive').removeClass('active');
+			jQuery(add).removeClass('deactive').addClass('active');
 			
 			
 		}
