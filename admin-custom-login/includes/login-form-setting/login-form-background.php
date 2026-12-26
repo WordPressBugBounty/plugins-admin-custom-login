@@ -153,7 +153,6 @@ if (!defined('ABSPATH')) exit;
 						<td>
 							<div id="login-opacity-slider" class="size-slider display-inline-block-30"></div>
 							<input type="text" class="slider-text" id="login-opacity-text-box" name="login-opacity-text-box" readonly="readonly">
-							<span class="slider-text-span"><?php esc_html_e('Px', 'admin-custom-login') ?></span>
 						</td>
 					</tr>
 				</table>
@@ -176,26 +175,6 @@ if (!defined('ABSPATH')) exit;
 							<input type="button" value="<?php esc_attr_e('Preview', 'admin-custom-login') ?>" data-toggle="modal" data-target="#about_us_image_builder" id="login-image-previewer" title="Font Awesome Icons" class="button  " onclick="Acl_show_Image_2()" />
 
 							<input type="button" id="display-logo" value="<?php esc_attr_e('Remove', 'admin-custom-login') ?>" class="button " onclick="Acl_login_img_clear();" />
-
-							<!-- Modal -->
-							<div class="modal " id="about_us_image_builder" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-								<div class="modal-dialog">
-									<div class="modal-content">
-										<div class="modal-header">
-
-											<h4 class="modal-title" id="myModalLabel"><?php esc_html_e('Login Background Image', 'admin-custom-login') ?></h4>
-											<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-										</div>
-										<div class="modal-body">
-											<img class="show_prev_img w-100-h-50" src="" id="img" />
-										</div>
-										<div class="modal-footer">
-											<button type="button" class="btn btn-default" data-dismiss="modal"><?php esc_html_e('Close', 'admin-custom-login') ?></button>
-										</div>
-									</div>
-								</div>
-							</div>
-							<!--End Modal -->
 						</td>
 					</tr>
 				</table>
@@ -445,7 +424,7 @@ if (!defined('ABSPATH')) exit;
 				</tr>
 				<tr class="border-bottom-none">
 					<td>
-						<input type="text" placeholder="<?php esc_attr_e('Type username or email placeholder text', 'admin-custom-login'); ?>" id="user_cust_lbl" name="user_cust_lbl" value="<?php echo esc_attr($user_cust_lbl);  ?>" class="w-70">
+						<input type="text" placeholder="<?php esc_attr_e('Type username or email placeholder text', 'admin-custom-login'); ?>" id="user_cust_lbl" name="user_cust_lbl" value="<?php echo esc_attr(stripslashes($user_cust_lbl)); ?>" class="w-70">
 					</td>
 				</tr>
 			</table>
@@ -462,7 +441,7 @@ if (!defined('ABSPATH')) exit;
 				</tr>
 				<tr class="border-bottom-none">
 					<td>
-						<input type="text" placeholder="<?php esc_attr_e('Type password field label text', 'admin-custom-login'); ?>" id="label_password" name="label_password" value="<?php echo esc_attr($label_password); ?>" class="w-70">
+						<input type="text" placeholder="<?php esc_attr_e('Type password field label text', 'admin-custom-login'); ?>" id="label_password" name="label_password" value="<?php echo esc_attr(stripslashes($label_password)); ?>" class="w-70">
 					</td>
 				</tr>
 			</table>
@@ -479,7 +458,7 @@ if (!defined('ABSPATH')) exit;
 				</tr>
 				<tr class="border-bottom-none">
 					<td>
-						<input type="text" placeholder="<?php esc_attr_e('Type password field placeholder text', 'admin-custom-login'); ?>" id="pass_cust_lbl" name="pass_cust_lbl" value="<?php echo esc_attr($pass_cust_lbl); ?>" class="w-70">
+						<input type="text" placeholder="<?php esc_attr_e('Type password field placeholder text', 'admin-custom-login'); ?>" id="pass_cust_lbl" name="pass_cust_lbl" value="<?php echo esc_attr(stripslashes($pass_cust_lbl)); ?>" class="w-70">
 					</td>
 				</tr>
 			</table>
@@ -496,7 +475,7 @@ if (!defined('ABSPATH')) exit;
 				</tr>
 				<tr class="border-bottom-none">
 					<td>
-						<input type="text" placeholder="<?php esc_attr_e('Type log in button text', 'admin-custom-login'); ?>" id="label_loginButton" name="label_loginButton" value="<?php echo esc_attr($label_loginButton); ?>" class="w-70">
+						<input type="text" placeholder="<?php esc_attr_e('Type log in button text', 'admin-custom-login'); ?>" id="label_loginButton" name="label_loginButton" value="<?php echo esc_attr(stripslashes($label_loginButton)); ?>" class="w-70">
 					</td>
 				</tr>
 			</table>
@@ -557,7 +536,7 @@ if (!defined('ABSPATH')) exit;
 				</tr>
 				<tr class="border-bottom-none">
 					<td>
-						<textarea type="text" class="pro_text" placeholder="<?php esc_attr_e('Type Message', 'admin-custom-login'); ?>" id="log_form_above_msg" name="log_form_above_msg"><?php echo esc_html($log_form_above_msg); ?></textarea>
+						<textarea type="text" class="pro_text" placeholder="<?php esc_attr_e('Type Message', 'admin-custom-login'); ?>" id="log_form_above_msg" name="log_form_above_msg"><?php echo esc_textarea(stripslashes($log_form_above_msg)); ?></textarea>
 					</td>
 				</tr>
 			</table>
@@ -576,7 +555,7 @@ if (!defined('ABSPATH')) exit;
 				</tr>
 				<tr class="border-bottom-none">
 					<td>
-						<textarea type="text" class="pro_text" placeholder="<?php esc_attr_e('Type Message', 'admin-custom-login'); ?>" id="login_pass_reset_msg" name="login_pass_reset_msg"><?php echo esc_html($login_pass_reset_msg); ?></textarea>
+						<textarea type="text" class="pro_text" placeholder="<?php esc_attr_e('Type Message', 'admin-custom-login'); ?>" id="login_pass_reset_msg" name="login_pass_reset_msg"><?php echo esc_textarea(stripslashes($login_pass_reset_msg)); ?></textarea>
 					</td>
 				</tr>
 			</table>
@@ -678,7 +657,7 @@ if (!defined('ABSPATH')) exit;
 				</tr>
 				<tr class="radio-span border-bottom-none">
 					<td>
-						<textarea id="login_custom_css" name="login_custom_css" placeholder="<?php esc_attr_e('Custom CSS', 'admin-custom-login') ?>" type="text" class="login_custom_css w-80" rows="10" cols="75"><?php echo esc_html($login_custom_css); ?></textarea>
+						<textarea id="login_custom_css" name="login_custom_css" placeholder="<?php esc_attr_e('Custom CSS', 'admin-custom-login') ?>" type="text" class="login_custom_css w-80" rows="10" cols="75"><?php echo esc_textarea(stripslashes($login_custom_css)); ?></textarea>
 						<p class="description">
 							<?php esc_html_e('Enter any custom css you want to apply on login panel.', 'admin-custom-login'); ?>.<br>
 							<?php esc_html_e('Note: Please Do Not Use', 'admin-custom-login'); ?> <b><?php esc_html_e('Style', 'admin-custom-login') ?></b> <?php esc_html_e('Tag With Custom CSS', 'admin-custom-login'); ?>.
@@ -726,6 +705,25 @@ if (!defined('ABSPATH')) exit;
 			</div>
 		</div>
 	</div>
+
+	<!-- Login Background Image Preview Modal -->
+	<div class="modal" id="about_us_image_builder" tabindex="-1" role="dialog" aria-labelledby="loginBgModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title" id="loginBgModalLabel"><?php esc_html_e('Login Background Image', 'admin-custom-login') ?></h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				</div>
+				<div class="modal-body">
+					<img class="show_prev_img w-100-h-50" src="" id="img" />
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-default" data-dismiss="modal"><?php esc_html_e('Close', 'admin-custom-login') ?></button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- End Modal -->
 </div>
 <!-- /row -->
 <?php
@@ -738,41 +736,41 @@ if (isset($_POST['Action'])) {
 	else {
 		//Save
 		if ($Action == "loginbgSave") {
-			$login_form_position            = (isset($_POST["login_form_position"]) ? sanitize_text_field($_POST["login_form_position"]) : "");
-			$login_form_left                = (isset($_POST["login_form_left"]) ? sanitize_text_field($_POST["login_form_left"]) : "");
-			$login_form_top                 = (isset($_POST["login_form_top"]) ? sanitize_text_field($_POST["login_form_top"]) : "");
-			$login_form_float               = (isset($_POST["login_form_float"]) ? sanitize_text_field($_POST["login_form_float"]) : "");
-			$Login_bg_value                 = (isset($_POST["Login_bg_value"]) ? sanitize_text_field($_POST["Login_bg_value"]) : "");
-			$login_background_color         = (isset($_POST["login_background_color"]) ? sanitize_hex_color($_POST["login_background_color"]) : "");
-			$login_bg_color_overlay         = (isset($_POST["login_bg_color_overlay"]) ? sanitize_hex_color($_POST["login_bg_color_overlay"]) : "");
-			$login_bg_image                 = (isset($_POST["login_bg_image"]) ? sanitize_text_field($_POST["login_bg_image"]) : "");
-			$login_form_opacity             = (isset($_POST["login_form_opacity"]) ? sanitize_text_field($_POST["login_form_opacity"]) : "");
-			$login_form_width               = (isset($_POST["login_form_width"]) ? sanitize_text_field($_POST["login_form_width"]) : "");
-			$login_form_radius              = (isset($_POST["login_form_radius"]) ? sanitize_text_field($_POST["login_form_radius"]) : "");
-			$login_border_style             = (isset($_POST["login_border_style"]) ? sanitize_text_field($_POST["login_border_style"]) : "");
-			$login_redirect_force           = (isset($_POST["login_redirect_force"]) ? sanitize_text_field($_POST["login_redirect_force"]) : "");
-			$login_border_thikness          = (isset($_POST["login_border_thikness"]) ? sanitize_text_field($_POST["login_border_thikness"]) : "");
-			$login_border_color             = (isset($_POST["login_border_color"]) ? sanitize_hex_color($_POST["login_border_color"]) : "");
-			$login_bg_repeat                = (isset($_POST["login_bg_repeat"]) ? sanitize_text_field($_POST["login_bg_repeat"]) : "");
-			$login_bg_position              = (isset($_POST["login_bg_position"]) ? sanitize_text_field($_POST["login_bg_position"]) : "");
-			$login_enable_shadow            = (isset($_POST["login_enable_shadow"]) ? sanitize_text_field($_POST["login_enable_shadow"]) : "");
-			$login_enable_language_switcher = (isset($_POST["login_enable_language_switcher"]) ? sanitize_text_field($_POST["login_enable_language_switcher"]) : "");
-			$login_shadow_color             = (isset($_POST["login_shadow_color"]) ? sanitize_hex_color($_POST["login_shadow_color"]) : "");
-			$login_custom_css               = (isset($_POST["login_custom_css"]) ? wp_strip_all_tags($_POST["login_custom_css"]) : "");
-			$login_redirect_user            = (isset($_POST["login_redirect_user"]) ? sanitize_text_field($_POST["login_redirect_user"]) : "");
-			$login_force_redirect_url       = (isset($_POST["login_force_redirect_url"]) ? sanitize_text_field($_POST["login_force_redirect_url"]) : "");
-			$log_form_above_msg             = (isset($_POST["log_form_above_msg"]) ? wp_kses_post($_POST["log_form_above_msg"]) : "");
-			$login_pass_reset_msg           = (isset($_POST["login_pass_reset_msg"]) ? sanitize_text_field($_POST["login_pass_reset_msg"]) : "");
-			$tagline_msg                    = (isset($_POST["tagline_msg"]) ? wp_kses_post($_POST["tagline_msg"]) : "");
-			$login_msg_fontsize             = (isset($_POST["login_msg_fontsize"]) ? sanitize_text_field($_POST["login_msg_fontsize"]) : "");
-			$login_msg_font_color           = (isset($_POST["login_msg_font_color"]) ? sanitize_hex_color($_POST["login_msg_font_color"]) : "");
-			$login_tagline_text_color       = (isset($_POST["login_tagline_text_color"]) ? sanitize_hex_color($_POST["login_tagline_text_color"]) : "");
-			$login_tagline_link_color       = (isset($_POST["login_tagline_link_color"]) ? sanitize_hex_color($_POST["login_tagline_link_color"]) : "");
-			$user_cust_lbl                  = (isset($_POST["user_cust_lbl"]) ? sanitize_text_field($_POST["user_cust_lbl"]) : "");
-			$pass_cust_lbl                  = (isset($_POST["pass_cust_lbl"]) ? sanitize_text_field($_POST["pass_cust_lbl"]) : "");
-			$label_username                 = (isset($_POST["label_username"]) ? sanitize_text_field($_POST["label_username"]) : "");
-			$label_password                 = (isset($_POST["label_password"]) ? sanitize_text_field($_POST["label_password"]) : "");
-			$label_loginButton              = (isset($_POST["label_loginButton"]) ? sanitize_text_field($_POST["label_loginButton"]) : "");
+			$login_form_position            = (isset($_POST["login_form_position"]) ? sanitize_text_field(wp_unslash($_POST["login_form_position"])) : "");
+			$login_form_left                = (isset($_POST["login_form_left"]) ? sanitize_text_field(wp_unslash($_POST["login_form_left"])) : "");
+			$login_form_top                 = (isset($_POST["login_form_top"]) ? sanitize_text_field(wp_unslash($_POST["login_form_top"])) : "");
+			$login_form_float               = (isset($_POST["login_form_float"]) ? sanitize_text_field(wp_unslash($_POST["login_form_float"])) : "");
+			$Login_bg_value                 = (isset($_POST["Login_bg_value"]) ? sanitize_text_field(wp_unslash($_POST["Login_bg_value"])) : "");
+			$login_background_color         = (isset($_POST["login_background_color"]) ? sanitize_hex_color(wp_unslash($_POST["login_background_color"])) : "");
+			$login_bg_color_overlay         = (isset($_POST["login_bg_color_overlay"]) ? sanitize_text_field(wp_unslash($_POST["login_bg_color_overlay"])) : "no_effect");
+			$login_bg_image                 = (isset($_POST["login_bg_image"]) ? esc_url_raw(wp_unslash($_POST["login_bg_image"])) : "");
+			$login_form_opacity             = (isset($_POST["login_form_opacity"]) ? sanitize_text_field(wp_unslash($_POST["login_form_opacity"])) : "");
+			$login_form_width               = (isset($_POST["login_form_width"]) ? sanitize_text_field(wp_unslash($_POST["login_form_width"])) : "");
+			$login_form_radius              = (isset($_POST["login_form_radius"]) ? sanitize_text_field(wp_unslash($_POST["login_form_radius"])) : "");
+			$login_border_style             = (isset($_POST["login_border_style"]) ? sanitize_text_field(wp_unslash($_POST["login_border_style"])) : "");
+			$login_redirect_force           = (isset($_POST["login_redirect_force"]) ? sanitize_text_field(wp_unslash($_POST["login_redirect_force"])) : "");
+			$login_border_thikness          = (isset($_POST["login_border_thikness"]) ? sanitize_text_field(wp_unslash($_POST["login_border_thikness"])) : "");
+			$login_border_color             = (isset($_POST["login_border_color"]) ? sanitize_hex_color(wp_unslash($_POST["login_border_color"])) : "");
+			$login_bg_repeat                = (isset($_POST["login_bg_repeat"]) ? sanitize_text_field(wp_unslash($_POST["login_bg_repeat"])) : "");
+			$login_bg_position              = (isset($_POST["login_bg_position"]) ? sanitize_text_field(wp_unslash($_POST["login_bg_position"])) : "");
+			$login_enable_shadow            = (isset($_POST["login_enable_shadow"]) ? sanitize_text_field(wp_unslash($_POST["login_enable_shadow"])) : "");
+			$login_enable_language_switcher = (isset($_POST["login_enable_language_switcher"]) ? sanitize_text_field(wp_unslash($_POST["login_enable_language_switcher"])) : "");
+			$login_shadow_color             = (isset($_POST["login_shadow_color"]) ? sanitize_hex_color(wp_unslash($_POST["login_shadow_color"])) : "");
+			$login_custom_css               = (isset($_POST["login_custom_css"]) ? wp_strip_all_tags(wp_unslash($_POST["login_custom_css"])) : "");
+			$login_redirect_user            = (isset($_POST["login_redirect_user"]) ? esc_url_raw(wp_unslash($_POST["login_redirect_user"])) : "");
+			$login_force_redirect_url       = (isset($_POST["login_force_redirect_url"]) ? esc_url_raw(wp_unslash($_POST["login_force_redirect_url"])) : "");
+			$log_form_above_msg             = (isset($_POST["log_form_above_msg"]) ? wp_kses_post(wp_unslash($_POST["log_form_above_msg"])) : "");
+			$login_pass_reset_msg           = (isset($_POST["login_pass_reset_msg"]) ? wp_kses_post(wp_unslash($_POST["login_pass_reset_msg"])) : "");
+			$tagline_msg                    = (isset($_POST["tagline_msg"]) ? wp_kses_post(wp_unslash($_POST["tagline_msg"])) : "");
+			$login_msg_fontsize             = (isset($_POST["login_msg_fontsize"]) ? sanitize_text_field(wp_unslash($_POST["login_msg_fontsize"])) : "");
+			$login_msg_font_color           = (isset($_POST["login_msg_font_color"]) ? sanitize_hex_color(wp_unslash($_POST["login_msg_font_color"])) : "");
+			$login_tagline_text_color       = (isset($_POST["login_tagline_text_color"]) ? sanitize_hex_color(wp_unslash($_POST["login_tagline_text_color"])) : "");
+			$login_tagline_link_color       = (isset($_POST["login_tagline_link_color"]) ? sanitize_hex_color(wp_unslash($_POST["login_tagline_link_color"])) : "");
+			$user_cust_lbl                  = (isset($_POST["user_cust_lbl"]) ? sanitize_text_field(wp_unslash($_POST["user_cust_lbl"])) : "");
+			$pass_cust_lbl                  = (isset($_POST["pass_cust_lbl"]) ? sanitize_text_field(wp_unslash($_POST["pass_cust_lbl"])) : "");
+			$label_username                 = (isset($_POST["label_username"]) ? sanitize_text_field(wp_unslash($_POST["label_username"])) : "");
+			$label_password                 = (isset($_POST["label_password"]) ? sanitize_text_field(wp_unslash($_POST["label_password"])) : "");
+			$label_loginButton              = (isset($_POST["label_loginButton"]) ? sanitize_text_field(wp_unslash($_POST["label_loginButton"])) : "");
 
 			// Save Values in Option Table
 			$login_page = serialize(array(
@@ -826,7 +824,7 @@ if (isset($_POST['Action'])) {
 				'login_bg_type'                  => 'static-background-image',
 				'login_bg_color'                 => '#1e73be',
 				'login_bg_effect'                => 'pattern-1',
-				'login_bg_image'                 => WEBLIZAR_NALF_PLUGIN_URL . '/images/3d-background.jpg',
+				'login_bg_image'                 => WEBLIZAR_NALF_PLUGIN_URL . 'images/3d-background.jpg',
 				'login_form_opacity'             => '10',
 				'login_form_width'               => '358',
 				'login_form_radius'              => '10',

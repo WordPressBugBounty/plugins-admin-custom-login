@@ -33,24 +33,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 						<input type="button" value="<?php esc_attr_e('Upload','admin-custom-login')?>" id="upload-logo" class="button-primary rcsp_media_upload"/>
 
 						<input type="button" id="display-logo" value="<?php esc_attr_e('Preview','admin-custom-login')?>" data-toggle="modal" data-target="#logo_about_us_image_builder" class="button " onclick="Acl_show_Image_3()"/>
-
-						<!-- Modal -->
-						<div class="modal " id="logo_about_us_image_builder" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-							<div class="modal-dialog">
-								<div class="modal-content">
-									<div class="modal-header">
-										<h4 class="modal-title" id="myModalLabel"><?php esc_html_e('Login Background Image','admin-custom-login')?></h4>
-										<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-									</div>
-									<div class="modal-body">
-										<img class="show_prev_img" src="" style="width:100%; height:50%" id="logo_img_prev"/>
-									</div>
-									<div class="modal-footer">
-										<button type="button" class="btn btn-default" data-dismiss="modal"><?php esc_html_e('Close','admin-custom-login')?></button>
-									</div>
-								</div>
-							</div>
-						</div>
 					</td>
 				</tr>
 			</table>
@@ -173,6 +155,24 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 			</div>
 			<div class="dialog-inner">
 				<h2><strong><?php esc_html_e('Logo','admin-custom-login')?></strong> <?php esc_html_e('Setting Reset Successfully','admin-custom-login')?></h2><div><button class="action dialog-button-close" data-dialog-close id="dialog-close-button10"><?php esc_html_e('Close','admin-custom-login')?></button></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Logo Image Preview Modal -->
+	<div class="modal" id="logo_about_us_image_builder" tabindex="-1" role="dialog" aria-labelledby="logoModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title" id="logoModalLabel"><?php esc_html_e('Login Background Image','admin-custom-login')?></h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				</div>
+				<div class="modal-body">
+					<img class="show_prev_img" src="" style="width:100%; height:50%" id="logo_img_prev"/>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-default" data-dismiss="modal"><?php esc_html_e('Close','admin-custom-login')?></button>
+				</div>
 			</div>
 		</div>
 	</div>

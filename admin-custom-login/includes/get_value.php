@@ -3,23 +3,21 @@
 if (!defined('ABSPATH')) exit;
 
 // Get value of Dashboard page
-$dashboard_page   = maybe_unserialize(get_option('Admin_custome_login_dashboard'));
-$dashboard_status = isset($dashboard_page['dashboard_status']) ? $dashboard_page['dashboard_status'] : null;
+$dashboard_page   = get_option('Admin_custome_login_dashboard') ? maybe_unserialize(get_option('Admin_custome_login_dashboard')) : array();
+$dashboard_status = ( isset( $dashboard_page['dashboard_status'] ) && in_array( $dashboard_page['dashboard_status'], array( 'enable', 'disable' ), true ) ) ? $dashboard_page['dashboard_status'] : 'disable';
 
 // Get value of Top page
 $top_page       = maybe_unserialize(get_option('Admin_custome_login_top'));
-if (!empty($top_page)) {
-	$top_bg_type    = isset($top_page['top_bg_type']) ? $top_page['top_bg_type'] : '';
-	$top_color      = isset($top_page['top_color']) ? $top_page['top_color'] : '';
-	$top_image      = isset($top_page['top_image']) ? $top_page['top_image'] : '';
-	$top_cover      = isset($top_page['top_cover']) ? $top_page['top_cover'] : '';
-	$top_repeat     = isset($top_page['top_repeat']) ? $top_page['top_repeat'] : '';
-	$top_position   = isset($top_page['top_position']) ? $top_page['top_position'] : '';
-	$top_attachment = isset($top_page['top_attachment']) ? $top_page['top_attachment'] : '';
-}
+$top_bg_type    = isset($top_page['top_bg_type']) ? $top_page['top_bg_type'] : 'static-background-image';
+$top_color      = isset($top_page['top_color']) ? $top_page['top_color'] : '#f9fad2';
+$top_image      = isset($top_page['top_image']) ? $top_page['top_image'] : WEBLIZAR_NALF_PLUGIN_URL . 'images/3d-background.jpg';
+$top_cover      = isset($top_page['top_cover']) ? $top_page['top_cover'] : 'yes';
+$top_repeat     = isset($top_page['top_repeat']) ? $top_page['top_repeat'] : 'repeat';
+$top_position   = isset($top_page['top_position']) ? $top_page['top_position'] : 'left top';
+$top_attachment = isset($top_page['top_attachment']) ? $top_page['top_attachment'] : 'fixed';
 global $top_slideshow_no;
-$top_slideshow_no        = isset($top_page['top_slideshow_no']) ? $top_page['top_slideshow_no'] : '';
-$top_bg_slider_animation = isset($top_page['top_bg_slider_animation']) ? $top_page['top_bg_slider_animation'] : '';
+$top_slideshow_no        = isset($top_page['top_slideshow_no']) ? $top_page['top_slideshow_no'] : '6';
+$top_bg_slider_animation = isset($top_page['top_bg_slider_animation']) ? $top_page['top_bg_slider_animation'] : 'slider-style1';
 
 // Load Login Form Settings
 $login_page            = maybe_unserialize(get_option('Admin_custome_login_login'));

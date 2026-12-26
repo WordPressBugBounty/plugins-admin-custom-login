@@ -20,181 +20,135 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 			</div>
 		</div>
 	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Enable Social Icons','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="radio-span border-bottom-none">
-					<td>
-						<select id="enable_social_icon" class="standard-dropdown" name="enable_social_icon">
-							<option value="no-icon" ><?php esc_html_e('No Icon','admin-custom-login')?></option>
-							<option value="inner" ><?php esc_html_e('Inner','admin-custom-login')?></option>
-							<option value="outer" ><?php esc_html_e('Outer','admin-custom-login')?></option>
-							<option value="both" ><?php esc_html_e('Both','admin-custom-login')?></option>
-						</select>
-					</td>
-				</tr>
-			</table>
+	<div class="acl-social-grid">
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Enable Social Icons', 'admin-custom-login'); ?></h3>
+				<p class="acl-social-card-desc"><?php esc_html_e('Choose where social icons appear on the login page.', 'admin-custom-login'); ?></p>
+				<div class="acl-social-field">
+					<select id="enable_social_icon" class="standard-dropdown" name="enable_social_icon">
+						<option value="no-icon" <?php selected($enable_social_icon, 'no-icon'); ?>><?php esc_html_e('No Icon', 'admin-custom-login'); ?></option>
+						<option value="inner" <?php selected($enable_social_icon, 'inner'); ?>><?php esc_html_e('Inner', 'admin-custom-login'); ?></option>
+						<option value="outer" <?php selected($enable_social_icon, 'outer'); ?>><?php esc_html_e('Outer', 'admin-custom-login'); ?></option>
+						<option value="both" <?php selected($enable_social_icon, 'both'); ?>><?php esc_html_e('Both', 'admin-custom-login'); ?></option>
+					</select>
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Social Media Icon Size', 'admin-custom-login'); ?></h3>
+				<p class="acl-social-card-desc"><?php esc_html_e('Select the display size for your social icons.', 'admin-custom-login'); ?></p>
+				<div class="acl-social-field radio-span acl-social-options">
+					<span>
+						<input type="radio" name="social_size" value="small" id="social_size1" <?php checked($social_icon_size, 'small'); ?> />
+						<label for="social_size1"><?php esc_html_e('Small', 'admin-custom-login'); ?></label>
+					</span>
+					<span>
+						<input type="radio" name="social_size" value="mediam" id="social_size2" <?php checked($social_icon_size, 'mediam'); ?> />
+						<label for="social_size2"><?php esc_html_e('Medium', 'admin-custom-login'); ?></label>
+					</span>
+					<span>
+						<input type="radio" name="social_size" value="large" id="social_size3" <?php checked($social_icon_size, 'large'); ?> />
+						<label for="social_size3"><?php esc_html_e('Large', 'admin-custom-login'); ?></label>
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Social Media Icon Layout', 'admin-custom-login'); ?></h3>
+				<p class="acl-social-card-desc"><?php esc_html_e('Choose the shape of each social icon button.', 'admin-custom-login'); ?></p>
+				<div class="acl-social-field radio-span acl-social-options">
+					<span>
+						<input type="radio" name="social_layout" value="rectangle" id="social_layout1" <?php checked($social_icon_layout, 'rectangle'); ?> />
+						<label for="social_layout1"><?php esc_html_e('Rectangle', 'admin-custom-login'); ?></label>
+					</span>
+					<span>
+						<input type="radio" name="social_layout" value="circle" id="social_layout2" <?php checked($social_icon_layout, 'circle'); ?> />
+						<label for="social_layout2"><?php esc_html_e('Circle', 'admin-custom-login'); ?></label>
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Social Media Icon Color', 'admin-custom-login'); ?></h3>
+				<div class="acl-social-field acl-social-color-field">
+					<input id="social-icon-color" name="social-icon-color" type="text" value="<?php echo esc_attr($social_icon_color); ?>" class="my-color-field" data-default-color="#ffffff" />
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Social Media Icon Color On Hover', 'admin-custom-login'); ?></h3>
+				<div class="acl-social-field acl-social-color-field">
+					<input id="social-icon-color-onhover" name="social-icon-color-onhover" type="text" value="<?php echo esc_attr($social_icon_color_onhover); ?>" class="my-color-field" data-default-color="#ffffff" />
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Social Media Icon Background Color', 'admin-custom-login'); ?></h3>
+				<div class="acl-social-field acl-social-color-field">
+					<input id="social-bg-color" name="social-bg-color" type="text" value="<?php echo esc_attr($social_icon_bg); ?>" class="my-color-field" data-default-color="#ffffff" />
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Social Media Background Color On Hover', 'admin-custom-login'); ?></h3>
+				<div class="acl-social-field acl-social-color-field">
+					<input id="social-bg-color-onhover" name="social-bg-color-onhover" type="text" value="<?php echo esc_attr($social_icon_bg_onhover); ?>" class="my-color-field" data-default-color="#ffffff" />
+				</div>
+			</div>
+		</div>
+
+		<div class="panel panel-primary panel-default content-panel acl-social-card">
+			<div class="panel-body">
+				<h3 class="acl-social-card-title"><?php esc_html_e('Enable To Open Social Link In New Window', 'admin-custom-login'); ?></h3>
+				<p class="acl-social-card-desc"><?php esc_html_e('Open social profile links in a separate browser tab.', 'admin-custom-login'); ?></p>
+				<?php
+					$social_link_new_window = (isset($Social_page['social_link_new_window']) && !empty($Social_page['social_link_new_window'])) ? $Social_page['social_link_new_window'] : 'yes';
+				?>
+				<div class="acl-social-field radio-span acl-social-options">
+					<span>
+						<input type="radio" name="social_link_new_window" value="yes" id="social_link_new_window1" <?php checked($social_link_new_window, 'yes'); ?> />
+						<label for="social_link_new_window1"><?php esc_html_e('Yes', 'admin-custom-login'); ?></label>
+					</span>
+					<span>
+						<input type="radio" name="social_link_new_window" value="no" id="social_link_new_window2" <?php checked($social_link_new_window, 'no'); ?> />
+						<label for="social_link_new_window2"><?php esc_html_e('No', 'admin-custom-login'); ?></label>
+					</span>
+				</div>
+			</div>
 		</div>
 	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
+
+	<div class="panel panel-primary panel-default content-panel col-md-12 acl-social-profiles-card">
 		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Social Media Icon Size','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="radio-span border-bottom-none">
-					<td>
-						<span>
-							<input type="radio" name="social_size" value="small" id="social_size1" <?php if($social_icon_size=="small")echo esc_attr("checked"); ?> />&nbsp;<label for="social_size1"><?php esc_html_e('Small','admin-custom-login')?></label><br>
-						</span>
-						<span>
-							<input type="radio" name="social_size" value="mediam" id="social_size2" <?php if($social_icon_size=="mediam")echo esc_attr("checked"); ?> />&nbsp;<label for="social_size2"><?php esc_html_e('Medium','admin-custom-login')?></label><br>
-						</span>
-						<span>
-							<input type="radio" name="social_size" value="large" id="social_size3"  <?php if($social_icon_size=="large")echo esc_attr("checked"); ?> />&nbsp;<label for="social_size3"><?php esc_html_e('Large','admin-custom-login')?></label><br>
-						</span>
-					</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Social Media Icon Layout','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="radio-span border-bottom-none">
-					<td>
-						<span>
-							<input type="radio" name="social_layout" value="rectangle" id="social_layout1" <?php if($social_icon_layout=="rectangle")echo esc_attr("checked"); ?>  />&nbsp;<label for="social_layout1"><?php esc_html_e('Rectangle','admin-custom-login')?></label><br>
-						</span>
-						<span>
-							<input type="radio" name="social_layout" value="circle" id="social_layout2" <?php if($social_icon_layout=="circle")echo esc_attr("checked"); ?>  />&nbsp;<label for="social_layout2"><?php esc_html_e('Circle','admin-custom-login')?></label><br>
-						</span>
-					</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Social Media Icon Color','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="border-bottom-none">
-					<td>
-						<input id="social-icon-color" name="background-color" type="text" value="<?php echo esc_attr($social_icon_color); ?>" class="my-color-field" data-default-color="#ffffff"/>
-					</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Social Media Icon Color On Hover','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="border-bottom-none">
-					<td>
-						<input id="social-icon-color-onhover" name="background-color" type="text" value="<?php echo esc_attr($social_icon_color_onhover); ?>" class="my-color-field" data-default-color="#ffffff"/>
-					</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Social Media Icon Background Color','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="border-bottom-none">
-					<td>
-						<input id="social-bg-color" name="background-color" type="text" value="<?php echo esc_attr($social_icon_bg); ?>" class="my-color-field" data-default-color="#ffffff" />
-					</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Social Media Background Color On Hover','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="border-bottom-none">
-					<td>
-						<input id="social-bg-color-onhover" name="background-color" type="text" value="<?php echo esc_attr($social_icon_bg_onhover); ?>" class="my-color-field" data-default-color="#ffffff"/>
-					</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-	<div class="panel panel-primary panel-default content-panel col-md-4">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Enable To Open Social Link In New Window', 'admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				
-				<tr class="radio-span border-bottom-none">
-					<td>
-						<?php 
-		                    $Social_page = maybe_unserialize(get_option('Admin_custome_login_Social'));
-		                    $social_link_new_window = @$Social_page['social_link_new_window'];
-		                    ?>
-						<span>
-							<input type="radio" name="social_link_new_window" value="yes" id="social_link_new_window1" <?php if($social_link_new_window=="yes")echo esc_attr("checked"); ?> <?php if(empty($social_link_new_window))echo esc_attr("checked"); ?> />&nbsp;<label for="social_link_new_window1"><?php esc_html_e('Yes', 'admin-custom-login')?></label><br>
-						</span>
-						<span>
-							<input type="radio" name="social_link_new_window" value="no" id="social_link_new_window2" <?php if($social_link_new_window=="no")echo esc_attr("checked"); ?> />&nbsp;<label for="social_link_new_window2"><?php esc_html_e('No', 'admin-custom-login')?></label><br>
-						</span>
-					</td>
-				</tr>
-			</table>
-		</div>
-	</div>
-	<div class="panel panel-primary panel-default content-panel">
-		<div class="panel-body">
-			<table class="form-table">
-				<tr>
-					<th scope="row" ><?php esc_html_e('Social Profiles','admin-custom-login')?></th>
-					<td></td>
-				</tr>
-				<tr class="radio-span border-bottom-none">
-					<td>
-						<p class="rcsp_p_admin"><?php esc_html_e('Enter your social profiles complete url here','admin-custom-login')?></p>
-						<ul class="rcp_social_profile_admin">
-							<li><i class="fab fa-facebook-f"></i><input type="text" class="pro_text" id="facebook-link" name="facebook-link" placeholder="<?php esc_attr_e('Facebook', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_facebook_link); ?>" /></li>
-							<li><i class="fab fa-twitter"></i><input type="text" class="pro_text" id="twitter-link" name="twitter-link" placeholder="<?php esc_attr_e('Twitter', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_twitter_link); ?>" /></li>
-							<li><i class="fab fa-linkedin-in"></i><input type="text" class="pro_text" id="linkedin-link" name="linkedin-link" placeholder="<?php esc_attr_e('Linkedin', 'admin-custom-login'); ?>" size="56" value="<?php echo esc_attr($social_linkedin_link); ?>" /></li>
-							<li><i class="fab fa-pinterest-p"></i><input type="text" class="pro_text" id="pinterest-link" name="pinterest-link" placeholder="<?php esc_attr_e('Pinterest', 'admin-custom-login'); ?>" size="56" value="<?php echo esc_attr($social_pinterest_link); ?>" /></li>
-							<li><i class="fab fa-digg"></i><input type="text" class="pro_text" id="digg-link" name="digg-link" placeholder="<?php esc_attr_e('Digg', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_digg_link); ?>" /></li>
-							<li><i class="fab fa-youtube-square"></i><input type="text" class="pro_text" id="youtube-link" name="youtube-link" placeholder="<?php esc_attr_e('Youtube', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_youtube_link); ?>" /></li>
-							<li><i class="fab fa-flickr"></i><input type="text" class="pro_text" id="flickr-link" name="flickr-link" placeholder="<?php esc_attr_e('Flickr', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_flickr_link); ?>" /></li>
-							<li><i class="fab fa-tumblr"></i><input type="text" class="pro_text" id="tumblr-link" name="tumblr-link" placeholder="<?php esc_attr_e('Tumblr', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_tumblr_link); ?>" /></li>
-							<li><i class="fab fa-skype"></i><input type="text" class="pro_text" id="skype-link" name="skype-link" placeholder="<?php esc_attr_e('Skype', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_skype_link); ?>" /></li> 
-							<li><i class="fab fa-instagram"></i><input type="text" class="pro_text" id="instagram-link" name="instagram-link" placeholder="<?php esc_attr_e('Instagram', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_instagram_link); ?>" /></li>
-							<li><i class="fab fa-telegram-plane"></i><input type="text" class="pro_text" id="telegram-link" name="telegram-link" placeholder="<?php esc_attr_e('Telegram', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_telegram_link); ?>" /></li>
-							<li><i class="fab fa-whatsapp"></i><input type="text" class="pro_text" id="whatsapp-link" name="whatsapp-link" placeholder="<?php esc_attr_e('Whatsapp', 'admin-custom-login')?>" size="56" value="<?php echo esc_attr($social_whatsapp_link); ?>" /></li>
-						</ul>
-					</td>
-				</tr>
-			</table>
+			<h3 class="acl-social-card-title"><?php esc_html_e('Social Profiles', 'admin-custom-login'); ?></h3>
+			<p class="rcsp_p_admin"><?php esc_html_e('Enter your social profiles complete url here', 'admin-custom-login'); ?></p>
+			<ul class="rcp_social_profile_admin">
+				<li><i class="fab fa-facebook-f" aria-hidden="true"></i><input type="text" class="pro_text" id="facebook-link" name="facebook-link" placeholder="<?php esc_attr_e('Facebook', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_facebook_link); ?>" /></li>
+				<li><i class="fab fa-twitter" aria-hidden="true"></i><input type="text" class="pro_text" id="twitter-link" name="twitter-link" placeholder="<?php esc_attr_e('Twitter', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_twitter_link); ?>" /></li>
+				<li><i class="fab fa-linkedin-in" aria-hidden="true"></i><input type="text" class="pro_text" id="linkedin-link" name="linkedin-link" placeholder="<?php esc_attr_e('Linkedin', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_linkedin_link); ?>" /></li>
+				<li><i class="fab fa-pinterest-p" aria-hidden="true"></i><input type="text" class="pro_text" id="pinterest-link" name="pinterest-link" placeholder="<?php esc_attr_e('Pinterest', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_pinterest_link); ?>" /></li>
+				<li><i class="fab fa-digg" aria-hidden="true"></i><input type="text" class="pro_text" id="digg-link" name="digg-link" placeholder="<?php esc_attr_e('Digg', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_digg_link); ?>" /></li>
+				<li><i class="fab fa-youtube-square" aria-hidden="true"></i><input type="text" class="pro_text" id="youtube-link" name="youtube-link" placeholder="<?php esc_attr_e('Youtube', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_youtube_link); ?>" /></li>
+				<li><i class="fab fa-flickr" aria-hidden="true"></i><input type="text" class="pro_text" id="flickr-link" name="flickr-link" placeholder="<?php esc_attr_e('Flickr', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_flickr_link); ?>" /></li>
+				<li><i class="fab fa-tumblr" aria-hidden="true"></i><input type="text" class="pro_text" id="tumblr-link" name="tumblr-link" placeholder="<?php esc_attr_e('Tumblr', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_tumblr_link); ?>" /></li>
+				<li><i class="fab fa-skype" aria-hidden="true"></i><input type="text" class="pro_text" id="skype-link" name="skype-link" placeholder="<?php esc_attr_e('Skype', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_skype_link); ?>" /></li>
+				<li><i class="fab fa-instagram" aria-hidden="true"></i><input type="text" class="pro_text" id="instagram-link" name="instagram-link" placeholder="<?php esc_attr_e('Instagram', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_instagram_link); ?>" /></li>
+				<li><i class="fab fa-telegram-plane" aria-hidden="true"></i><input type="text" class="pro_text" id="telegram-link" name="telegram-link" placeholder="<?php esc_attr_e('Telegram', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_telegram_link); ?>" /></li>
+				<li><i class="fab fa-whatsapp" aria-hidden="true"></i><input type="text" class="pro_text" id="whatsapp-link" name="whatsapp-link" placeholder="<?php esc_attr_e('Whatsapp', 'admin-custom-login'); ?>" value="<?php echo esc_attr($social_whatsapp_link); ?>" /></li>
+			</ul>
 		</div>
 	</div>
 

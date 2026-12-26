@@ -40,8 +40,9 @@ function acl_er_login_logo() {
 		}
 	}
 
-	if ( $text_and_color_page['enable_link_shadow'] == 'yes' ) {
-		$link_shadow_color = $text_and_color_page['link_shadow_color'] . ' 0 1px 0';
+	if ( isset( $text_and_color_page['enable_link_shadow'] ) && $text_and_color_page['enable_link_shadow'] == 'yes' ) {
+		$link_shadow_color_value = ! empty( $text_and_color_page['link_shadow_color'] ) ? $text_and_color_page['link_shadow_color'] : '#ffffff';
+		$link_shadow_color       = $link_shadow_color_value . ' 0 1px 0';
 	} else {
 		$link_shadow_color = 'none';
 	}
@@ -65,6 +66,13 @@ function acl_er_login_logo() {
 	}
 
 	function weblizar_hex2rgb( $colour ) {
+		if ( empty( $colour ) || ! is_string( $colour ) ) {
+			return array(
+				'red'   => 255,
+				'green' => 255,
+				'blue'  => 255,
+			);
+		}
 		if ( $colour[0] == '#' ) {
 			$colour = substr( $colour, 1 );
 		}
@@ -73,7 +81,11 @@ function acl_er_login_logo() {
 		} elseif ( strlen( $colour ) == 3 ) {
 			list($r, $g, $b) = array( $colour[0] . $colour[0], $colour[1] . $colour[1], $colour[2] . $colour[2] );
 		} else {
-			return false;
+			return array(
+				'red'   => 255,
+				'green' => 255,
+				'blue'  => 255,
+			);
 		}
 		$r = hexdec( $r );
 		$g = hexdec( $g );
@@ -165,16 +177,13 @@ function acl_er_login_logo() {
 	}
 	add_filter( 'login_message', 'acl_login_message' );
 
-	if ( $_SERVER['QUERY_STRING'] == 'action=lostpassword' ) {
-		add_filter( 'login_message', 'acl_reset_password_message' );
+	if ( isset( $_GET['action'] ) && 'lostpassword' === sanitize_text_field( wp_unslash( $_GET['action'] ) ) ) {
+		add_filter( 'login_message', 'acl_reset_password_message', 20 );
 		function acl_reset_password_message( $message ) {
 			$login_page = maybe_unserialize(get_option( 'Admin_custome_login_login' ));
 			if ( ! empty( $login_page['login_pass_reset_msg'] ) ) {
-				$login_pass_reset_msg = $login_page['login_pass_reset_msg'];
-			}
-			if ( isset( $login_pass_reset_msg ) ) {
 				$message = '<p class="message reset-pass">'
-				. wp_kses_post( stripslashes( $login_pass_reset_msg ) )
+				. wp_kses_post( stripslashes( $login_page['login_pass_reset_msg'] ) )
 				. '</p>';
 			}
 			return $message;

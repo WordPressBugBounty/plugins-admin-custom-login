@@ -16,9 +16,11 @@ if ( $login_redirect_force== 'yes' ) {
 			/** no non-authenticated users allowed */
 			if ( ! is_user_logged_in() ) {
 				$login_page  = maybe_unserialize(get_option( 'Admin_custome_login_login' ));
-				$redirectURL = esc_url( $login_page['login_force_redirect_url'] );
-				wp_redirect( $redirectURL, 302 );
-				exit();
+				$redirectURL = isset( $login_page['login_force_redirect_url'] ) ? esc_url_raw( $login_page['login_force_redirect_url'] ) : '';
+				if ( ! empty( $redirectURL ) ) {
+					wp_redirect( $redirectURL, 302 );
+					exit();
+				}
 			}
 		}
 	);
@@ -194,8 +196,8 @@ function WACL_login_button_text() {
 function WACL_loginbutton_gettext( $translation, $text ) {
 	if ( get_option( 'Admin_custome_login_login' ) ) {
 		$label_login_button = maybe_unserialize(get_option( 'Admin_custome_login_login' ));
-		if ( isset( $label_login_button['label_loginButton'] ) ) {
-			$label_text = $label_login_button['label_loginButton'];
+		if ( ! empty( $label_login_button['label_loginButton'] ) ) {
+			$label_text = stripslashes( $label_login_button['label_loginButton'] );
 		} else {
 			$label_text = 'Log In';
 		}
@@ -264,39 +266,43 @@ function acl_footer_func() {
 
 		<?php if ( $enable_inputbox_icon== 'yes' ) { ?>
 		if (jQuery('#lable_login_input').length) {
-			var labelUsername = <?php echo wp_json_encode( esc_html( $label_username ) ); ?>;
+			var labelUsername = <?php echo wp_json_encode( esc_html( stripslashes( $label_username ) ) ); ?>;
 			var userInputIcon = <?php echo wp_json_encode( esc_attr( $user_input_icon ) ); ?>;
-			var userCustLbl   = <?php echo wp_json_encode( esc_attr( $user_cust_lbl ) ); ?>;
+			var userCustLbl   = <?php echo wp_json_encode( esc_attr( stripslashes( $user_cust_lbl ) ) ); ?>;
 			document.getElementById("lable_login_input").innerHTML = labelUsername + "<div class='input-container'> <div class='icon-ph'><i class='fa " + userInputIcon + "'></i></div> <input id='user_login' name='log' class='input' type='text' placeholder='" + userCustLbl + "'></div>";
 
-			var labelPassword     = <?php echo wp_json_encode( esc_html( $label_password ) ); ?>;
+			var labelPassword     = <?php echo wp_json_encode( esc_html( stripslashes( $label_password ) ) ); ?>;
 			var passwordInputIcon = <?php echo wp_json_encode( esc_attr( $password_input_icon ) ); ?>;
-			var passCustLbl       = <?php echo wp_json_encode( esc_attr( $pass_cust_lbl ) ); ?>;
+			var passCustLbl       = <?php echo wp_json_encode( esc_attr( stripslashes( $pass_cust_lbl ) ) ); ?>;
 			document.getElementById("lable_password_input").innerHTML = labelPassword + "<div class='input-container'> <div class='icon-ph'><i  class='fa " + passwordInputIcon + "'></i></div> <div class='icon-end'><i id='togglePassword' class='fa fa-eye'></i></div><input id='user_pass' name='pwd' class='input' type='password' placeholder='" + passCustLbl + "'></div>";
 			jQuery('body.login div#login form .input, .login input[type="text"]').css('padding','5px 5px 5px 45px');
 			const togglePassword = document.querySelector("#togglePassword");
 			const password = document.querySelector("#user_pass");
 
-			togglePassword.addEventListener("mousedown", function () {
-				// change the type attribute to text
-				password.setAttribute("type", "text");
+			if (togglePassword && password) {
+				togglePassword.addEventListener("mousedown", function () {
+					// change the type attribute to text
+					password.setAttribute("type", "text");
 
-				// toggle the icon
-				this.classList.add("bi-eye");
-			});
+					// toggle the icon
+					this.classList.add("bi-eye");
+				});
 
-			togglePassword.addEventListener("mouseup", function () {
-				// change the type attribute back to password
-				password.setAttribute("type", "password");
+				togglePassword.addEventListener("mouseup", function () {
+					// change the type attribute back to password
+					password.setAttribute("type", "password");
 
-				// toggle the icon
-				this.classList.remove("bi-eye");
-			});
+					// toggle the icon
+					this.classList.remove("bi-eye");
+				});
+			}
 		}
 		<?php } else { ?>
-		if (jQuery('#lable_login_input').length) {
-			jQuery('#loginform #user_login').attr('placeholder', <?php echo wp_json_encode( esc_attr( $user_cust_lbl ) ); ?>);
-			jQuery('#loginform #user_pass').attr('placeholder', <?php echo wp_json_encode( esc_attr( $pass_cust_lbl ) ); ?>);
+		if (jQuery('#loginform').length) {
+			jQuery('#loginform label[for="user_login"]').text(<?php echo wp_json_encode( stripslashes( $label_username ) ); ?>);
+			jQuery('#loginform label[for="user_pass"]').text(<?php echo wp_json_encode( stripslashes( $label_password ) ); ?>);
+			jQuery('#loginform #user_login').attr('placeholder', <?php echo wp_json_encode( stripslashes( $user_cust_lbl ) ); ?>);
+			jQuery('#loginform #user_pass').attr('placeholder', <?php echo wp_json_encode( stripslashes( $pass_cust_lbl ) ); ?>);
 			jQuery('body.login div#login form .input, .login input[type="text"]').css('padding','5px 5px 5px 5px');
 		}
 		<?php } ?>
@@ -311,8 +317,16 @@ function acl_footer_func() {
 			/*$secret_key = $g_page['secret_key'];*/
 		?>
 
-		<?php if ( $top_page['top_bg_type'] == 'slider-background' ) { ?>
-		 jQuery('#screen').prepend('<ul class="cb-slideshow"> <li><span><?php esc_html_e( 'Image 01', 'admin-custom-login' ); ?></span></li> <li><span><?php esc_html_e( 'Image 02', 'admin-custom-login' ); ?></span></li> <li><span><?php esc_html_e( 'Image 03', 'admin-custom-login' ); ?></span></li><li><span><?php esc_html_e( 'Image 04', 'admin-custom-login' ); ?></span></li>  <li><span><?php esc_html_e( 'Image 05', 'admin-custom-login' ); ?></span></li> <li><span><?php esc_html_e( 'Image 06', 'admin-custom-login' ); ?></span></li></ul>')
+		<?php
+		if ( isset( $top_page['top_bg_type'] ) && $top_page['top_bg_type'] == 'slider-background' ) {
+			$slideshow_count = ( ! empty( $top_page['top_slideshow_no'] ) && intval( $top_page['top_slideshow_no'] ) >= 2 ) ? min( 6, intval( $top_page['top_slideshow_no'] ) ) : 6;
+			$slideshow_items = '';
+			for ( $i = 1; $i <= $slideshow_count; $i++ ) {
+				/* translators: %d: slide number */
+				$slideshow_items .= '<li><span>' . esc_html( sprintf( __( 'Image %02d', 'admin-custom-login' ), $i ) ) . '</span></li>';
+			}
+			?>
+		 jQuery('#screen').prepend(<?php echo wp_json_encode( '<ul class="cb-slideshow">' . $slideshow_items . '</ul>' ); ?>);
 		<?php } ?>
 
 		<!--enable Social Icon In inner login form-->
@@ -326,7 +340,7 @@ function acl_footer_func() {
 		?>
 		<?php if ( $Social_page['enable_social_icon'] == 'inner' || $Social_page['enable_social_icon'] == 'both' ) {
 			ob_start(); ?>
-			<div class="acl-social-inner" style="padding-top:16px"><div class="acl-social-text" style="color:<?php echo esc_attr( $heading_font_color ); ?>; font-size:<?php echo esc_attr( $heading_font_size ); ?>px; "><?php esc_html_e( 'Find Us On Social Media', 'admin-custom-login' ); ?></div><div style="padding-top:5px">
+			<div class="acl-social-inner" style="padding-top:16px;clear:both;"><div class="acl-social-text" style="color:<?php echo esc_attr( $heading_font_color ); ?>; font-size:<?php echo esc_attr( $heading_font_size ); ?>px; "><?php esc_html_e( 'Find Us On Social Media', 'admin-custom-login' ); ?></div><div style="padding-top:5px">
 			<?php if ( $Social_page['social_twitter_link']!= '' ) { ?>
 				<a href="<?php echo esc_url( $Social_page['social_twitter_link'] ); ?>" target="<?php echo esc_attr( $target ); ?>" class="icon-button twitter"><i class="fab fa-twitter"></i><span></span></a>
 			<?php } if ( $Social_page['social_facebook_link']!= '' ) { ?>
@@ -355,8 +369,16 @@ function acl_footer_func() {
 			</div></div>
 			<?php
 			$social_inner_html = ob_get_clean();
+			if ( isset( $text_and_color_page['show_remember_me_field'] ) && 'no' === $text_and_color_page['show_remember_me_field'] ) {
+				?>
+				jQuery( "#loginform, #lostpasswordform" ).append( <?php echo wp_json_encode( $social_inner_html ); ?> );
+				<?php
+			} else {
+				?>
+				jQuery( ".forgetmenot, #lostpasswordform" ).append( <?php echo wp_json_encode( $social_inner_html ); ?> );
+				<?php
+			}
 			?>
-			jQuery( ".forgetmenot, #lostpasswordform" ).append( <?php echo wp_json_encode( $social_inner_html ); ?> );
 		<?php } ?>
 		<!--enable Social Icon In outer login form-->
 		<?php
@@ -420,7 +442,7 @@ function acl_footer_func() {
 	wp_add_inline_script( 'weblizar-acl-footer', $js );
 }
 $dashboard_page = maybe_unserialize(get_option( 'Admin_custome_login_dashboard' ));
-if ( isset( $dashboard_page['dashboard_status'] ) == 'enable' ) {
+if ( isset( $dashboard_page['dashboard_status'] ) && 'enable' === $dashboard_page['dashboard_status'] ) {
 	add_action( 'login_head', 'acl_footer_func' );
 }
 
@@ -431,23 +453,26 @@ function acl_admin_custom_login_content() {
 function background_enqueue_script() {
 	if ( strpos( $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'], 'admin_custom_login' ) == true ) {
 		$top_page = maybe_unserialize(get_option( 'Admin_custome_login_top' ));
+		if ( ! is_array( $top_page ) ) {
+			$top_page = array();
+		}
 		wp_register_script( 'wl-acl-background', WEBLIZAR_NALF_PLUGIN_URL . 'js/background.js', array( 'jquery' ), WEBLIZAR_ACL_VERSION, true );
 		wp_enqueue_script( 'wl-acl-background' );
-		if ( ! empty( $top_page ) ) {
-			wp_localize_script(
-				'wl-acl-background',
-				'frontend_ajax_object',
-				array(
-					'top_bg_type'             => $top_page['top_bg_type'],
-					'top_cover'               => $top_page['top_cover'],
-					'top_repeat'              => $top_page['top_repeat'],
-					'top_position'            => $top_page['top_position'],
-					'top_attachment'          => $top_page['top_attachment'],
-					'top_slideshow_no'        => $top_page['top_slideshow_no'],
-					'top_bg_slider_animation' => $top_page['top_bg_slider_animation'],
-				)
-			);
-		}
+		wp_localize_script(
+			'wl-acl-background',
+			'frontend_ajax_object',
+			array(
+				'top_bg_type'             => isset( $top_page['top_bg_type'] ) ? $top_page['top_bg_type'] : 'static-background-image',
+				'top_cover'               => isset( $top_page['top_cover'] ) ? $top_page['top_cover'] : 'yes',
+				'top_repeat'              => isset( $top_page['top_repeat'] ) ? $top_page['top_repeat'] : 'repeat',
+				'top_position'            => isset( $top_page['top_position'] ) ? $top_page['top_position'] : 'left top',
+				'top_attachment'          => isset( $top_page['top_attachment'] ) ? $top_page['top_attachment'] : 'fixed',
+				'top_slideshow_no'        => isset( $top_page['top_slideshow_no'] ) ? $top_page['top_slideshow_no'] : '6',
+				'top_bg_slider_animation' => isset( $top_page['top_bg_slider_animation'] ) ? $top_page['top_bg_slider_animation'] : 'slider-style1',
+				'default_top_image'       => WEBLIZAR_NALF_PLUGIN_URL . 'images/3d-background.jpg',
+				'default_slideshow_image' => WEBLIZAR_NALF_PLUGIN_URL . 'images/rpg-default.jpg',
+			)
+		);
 	}
 }
 add_action( 'admin_enqueue_scripts', 'background_enqueue_script' );
@@ -493,26 +518,27 @@ function login_form_enqueue_script() {
 				'wl-acl-login-form',
 				'login_object',
 				array(
-					'login_form_position'   => $login_page['login_form_position'],
-					'login_form_opacity'    => $login_page['login_form_opacity'],
-					'login_form_width'      => $login_page['login_form_width'],
-					'login_form_left'       => $login_page['login_form_left'],
-					'login_form_top'        => $login_page['login_form_top'],
-					'login_form_radius'     => $login_page['login_form_radius'],
-					'login_border_thikness' => $login_page['login_border_thikness'],
-					'login_msg_fontsize'    => $login_page['login_msg_fontsize'],
-					'login_bg_type'         => $login_page['login_bg_type'],
-					'login_bg_effect'       => $login_page['login_bg_effect'],
-					'login_border_style'    => $login_page['login_border_style'],
-					'login_redirect_force'  => $login_page['login_redirect_force'],
-					'login_bg_repeat'       => $login_page['login_bg_repeat'],
-					'login_bg_position'     => $login_page['login_bg_position'],
-					'heading_font'          => $text_and_color_page['heading_font_style'],
-					'button_font'           => $text_and_color_page['input_font_style'],
-					'link_font'             => $text_and_color_page['link_font_style'],
-					'bfont_style'           => $text_and_color_page['link_font_style'],
-					'enable_social_icon'    => $Social_page['enable_social_icon'],
-
+					'login_form_position'        => isset( $login_page['login_form_position'] ) ? $login_page['login_form_position'] : 'default',
+					'login_form_opacity'         => isset( $login_page['login_form_opacity'] ) ? $login_page['login_form_opacity'] : '10',
+					'login_form_width'           => isset( $login_page['login_form_width'] ) ? $login_page['login_form_width'] : '358',
+					'login_form_left'            => isset( $login_page['login_form_left'] ) ? $login_page['login_form_left'] : '100',
+					'login_form_top'             => isset( $login_page['login_form_top'] ) ? $login_page['login_form_top'] : '100',
+					'login_form_radius'          => isset( $login_page['login_form_radius'] ) ? $login_page['login_form_radius'] : '10',
+					'login_border_thikness'      => isset( $login_page['login_border_thikness'] ) ? $login_page['login_border_thikness'] : '4',
+					'login_msg_fontsize'         => isset( $login_page['login_msg_fontsize'] ) ? $login_page['login_msg_fontsize'] : '16',
+					'login_bg_type'              => isset( $login_page['login_bg_type'] ) ? $login_page['login_bg_type'] : 'static-background-image',
+					'login_bg_effect'            => isset( $login_page['login_bg_effect'] ) ? $login_page['login_bg_effect'] : 'pattern-1',
+					'login_border_style'         => isset( $login_page['login_border_style'] ) ? $login_page['login_border_style'] : 'solid',
+					'login_redirect_force'       => isset( $login_page['login_redirect_force'] ) ? $login_page['login_redirect_force'] : 'no',
+					'login_bg_repeat'            => isset( $login_page['login_bg_repeat'] ) ? $login_page['login_bg_repeat'] : 'repeat',
+					'login_bg_position'          => isset( $login_page['login_bg_position'] ) ? $login_page['login_bg_position'] : 'left top',
+					'heading_font'               => isset( $text_and_color_page['heading_font_style'] ) ? $text_and_color_page['heading_font_style'] : 'Open Sans',
+					'button_font'                => isset( $text_and_color_page['input_font_style'] ) ? $text_and_color_page['input_font_style'] : 'Open Sans',
+					'link_font'                  => isset( $text_and_color_page['link_font_style'] ) ? $text_and_color_page['link_font_style'] : 'Open Sans',
+					'bfont_style'                => isset( $text_and_color_page['link_font_style'] ) ? $text_and_color_page['link_font_style'] : 'Open Sans',
+					'enable_social_icon'         => isset( $Social_page['enable_social_icon'] ) ? $Social_page['enable_social_icon'] : 'outer',
+					'default_bg_image'           => WEBLIZAR_NALF_PLUGIN_URL . 'images/3d-background.jpg',
+					'default_force_redirect_url' => get_home_url() . '/wp-login.php',
 				)
 			);
 		}
@@ -558,7 +584,7 @@ function acl_export_settings() {
 
 	/****  Get value of Dashboard page */
 	$dashboard_page   = maybe_unserialize(get_option( 'Admin_custome_login_dashboard' ));
-	$dashboard_status = $dashboard_page['dashboard_status'];
+	$dashboard_status = ( isset( $dashboard_page['dashboard_status'] ) && in_array( $dashboard_page['dashboard_status'], array( 'enable', 'disable' ), true ) ) ? $dashboard_page['dashboard_status'] : 'disable';
 
 	/****  Get value of Top page */
 	$top_page       = maybe_unserialize(get_option( 'Admin_custome_login_top' ));
@@ -690,122 +716,120 @@ function acl_export_settings() {
 		$acl_gcaptcha_theme = 'light';
 	}
 
-	$ACL_ALL_Settings = serialize(
-		array(
-			'dashboard_status'               => $dashboard_status,
-			'top_bg_type'                    => $top_bg_type,
-			'top_color'                      => $top_color,
-			'top_image'                      => $top_image,
-			'top_cover'                      => $top_cover,
-			'top_repeat'                     => $top_repeat,
-			'top_position'                   => $top_position,
-			'top_attachment'                 => $top_attachment,
-			'top_slideshow_no'               => $top_slideshow_no,
-			'top_bg_slider_animation'        => $top_bg_slider_animation,
-			'login_form_position'            => $login_form_position,
-			'login_form_left'                => $login_form_left,
-			'login_form_float'               => $login_form_float,
-			'login_custom_css'               => $login_custom_css,
-			'login_form_top'                 => $login_form_top,
-			'login_bg_type'                  => $login_bg_type,
-			'login_bg_color'                 => $login_bg_color,
-			'login_bg_effect'                => $login_bg_effect,
-			'login_bg_image'                 => $login_bg_image,
-			'login_form_opacity'             => $login_form_opacity,
-			'login_form_width'               => $login_form_width,
-			'login_form_radius'              => $login_form_radius,
-			'login_border_style'             => $login_border_style,
-			'login_border_thikness'          => $login_border_thikness,
-			'login_border_color'             => $login_border_color,
-			'login_bg_repeat'                => $login_bg_repeat,
-			'login_bg_position'              => $login_bg_position,
-			'login_enable_shadow'            => $login_enable_shadow,
-			'login_enable_language_switcher' => $login_enable_language_switcher,
-			'login_shadow_color'             => $login_shadow_color,
-			'log_form_above_msg'             => $log_form_above_msg,
-			'login_pass_reset_msg'           => $login_pass_reset_msg,
-			'login_redirect_force'           => $login_redirect_force,
-			'login_redirect_user'            => $login_redirect_user,
-			'login_force_redirect_url'       => $login_force_redirect_url,
-			'login_msg_fontsize'             => $login_msg_fontsize,
-			'login_msg_font_color'           => $login_msg_font_color,
-			'tagline_msg'                    => $tagline_msg,
-			'login_tagline_text_color'       => $login_tagline_text_color,
-			'login_tagline_link_color'       => $login_tagline_link_color,
-			'user_cust_lbl'                  => $user_cust_lbl,
-			'pass_cust_lbl'                  => $pass_cust_lbl,
-			'label_username'                 => $label_username,
-			'label_password'                 => $label_password,
-			'label_loginButton'              => $label_loginButton,
+	$ACL_ALL_Settings = array(
+		'dashboard_status'               => $dashboard_status,
+		'top_bg_type'                    => $top_bg_type,
+		'top_color'                      => $top_color,
+		'top_image'                      => $top_image,
+		'top_cover'                      => $top_cover,
+		'top_repeat'                     => $top_repeat,
+		'top_position'                   => $top_position,
+		'top_attachment'                 => $top_attachment,
+		'top_slideshow_no'               => $top_slideshow_no,
+		'top_bg_slider_animation'        => $top_bg_slider_animation,
+		'login_form_position'            => $login_form_position,
+		'login_form_left'                => $login_form_left,
+		'login_form_float'               => $login_form_float,
+		'login_custom_css'               => $login_custom_css,
+		'login_form_top'                 => $login_form_top,
+		'login_bg_type'                  => $login_bg_type,
+		'login_bg_color'                 => $login_bg_color,
+		'login_bg_effect'                => $login_bg_effect,
+		'login_bg_image'                 => $login_bg_image,
+		'login_form_opacity'             => $login_form_opacity,
+		'login_form_width'               => $login_form_width,
+		'login_form_radius'              => $login_form_radius,
+		'login_border_style'             => $login_border_style,
+		'login_border_thikness'          => $login_border_thikness,
+		'login_border_color'             => $login_border_color,
+		'login_bg_repeat'                => $login_bg_repeat,
+		'login_bg_position'              => $login_bg_position,
+		'login_enable_shadow'            => $login_enable_shadow,
+		'login_enable_language_switcher' => $login_enable_language_switcher,
+		'login_shadow_color'             => $login_shadow_color,
+		'log_form_above_msg'             => $log_form_above_msg,
+		'login_pass_reset_msg'           => $login_pass_reset_msg,
+		'login_redirect_force'           => $login_redirect_force,
+		'login_redirect_user'            => $login_redirect_user,
+		'login_force_redirect_url'       => $login_force_redirect_url,
+		'login_msg_fontsize'             => $login_msg_fontsize,
+		'login_msg_font_color'           => $login_msg_font_color,
+		'tagline_msg'                    => $tagline_msg,
+		'login_tagline_text_color'       => $login_tagline_text_color,
+		'login_tagline_link_color'       => $login_tagline_link_color,
+		'user_cust_lbl'                  => $user_cust_lbl,
+		'pass_cust_lbl'                  => $pass_cust_lbl,
+		'label_username'                 => $label_username,
+		'label_password'                 => $label_password,
+		'label_loginButton'              => $label_loginButton,
 
-			'heading_font_color'             => $heading_font_color,
-			'input_font_color'               => $input_font_color,
-			'link_color'                     => $link_color,
-			'button_color'                   => $button_color,
-			'login_button_font_color'        => $login_button_font_color,
-			'heading_font_size'              => $heading_font_size,
-			'input_font_size'                => $input_font_size,
-			'link_size'                      => $link_size,
-			'button_font_size'               => $button_font_size,
-			'enable_link_shadow'             => $enable_link_shadow,
-			'show_remember_me_field'         => $show_remember_me_field,
-			'show_back_to_site_link'         => $show_back_to_site_link,
-			'show_copyright_link_text'       => $show_copyright_link_text,
-			'link_shadow_color'              => $link_shadow_color,
-			'heading_font_style'             => $heading_font_style,
-			'input_font_style'               => $input_font_style,
-			'link_font_style'                => $link_font_style,
-			'button_font_style'              => $button_font_style,
-			'enable_inputbox_icon'           => $enable_inputbox_icon,
-			'user_input_icon'                => $user_input_icon,
-			'password_input_icon'            => $password_input_icon,
+		'heading_font_color'             => $heading_font_color,
+		'input_font_color'               => $input_font_color,
+		'link_color'                     => $link_color,
+		'button_color'                   => $button_color,
+		'login_button_font_color'        => $login_button_font_color,
+		'heading_font_size'              => $heading_font_size,
+		'input_font_size'                => $input_font_size,
+		'link_size'                      => $link_size,
+		'button_font_size'               => $button_font_size,
+		'enable_link_shadow'             => $enable_link_shadow,
+		'show_remember_me_field'         => $show_remember_me_field,
+		'show_back_to_site_link'         => $show_back_to_site_link,
+		'show_copyright_link_text'       => $show_copyright_link_text,
+		'link_shadow_color'              => $link_shadow_color,
+		'heading_font_style'             => $heading_font_style,
+		'input_font_style'               => $input_font_style,
+		'link_font_style'                => $link_font_style,
+		'button_font_style'              => $button_font_style,
+		'enable_inputbox_icon'           => $enable_inputbox_icon,
+		'user_input_icon'                => $user_input_icon,
+		'password_input_icon'            => $password_input_icon,
 
-			'logo_image'                     => $logo_image,
-			'logo_show'                      => $logo_show,
-			'logo_width'                     => $logo_width,
-			'logo_height'                    => $logo_height,
-			'logo_url'                       => $logo_url,
-			'logo_url_title'                 => $logo_url_title,
+		'logo_image'                     => $logo_image,
+		'logo_show'                      => $logo_show,
+		'logo_width'                     => $logo_width,
+		'logo_height'                    => $logo_height,
+		'logo_url'                       => $logo_url,
+		'logo_url_title'                 => $logo_url_title,
 
-			'enable_social_icon'             => $enable_social_icon,
-			'social_icon_size'               => $social_icon_size,
-			'social_icon_layout'             => $social_icon_layout,
-			'social_link_new_window'         => $social_link_new_window,
-			'social_icon_color'              => $social_icon_color,
-			'social_icon_color_onhover'      => $social_icon_color_onhover,
-			'social_icon_bg'                 => $social_icon_bg,
-			'social_icon_bg_onhover'         => $social_icon_bg_onhover,
-			'social_facebook_link'           => $social_facebook_link,
-			'social_twitter_link'            => $social_twitter_link,
-			'social_linkedin_link'           => $social_linkedin_link,
-			'social_pinterest_link'          => $social_pinterest_link,
-			'social_digg_link'               => $social_digg_link,
-			'social_youtube_link'            => $social_youtube_link,
-			'social_flickr_link'             => $social_flickr_link,
-			'social_tumblr_link'             => $social_tumblr_link,
-			'social_skype_link'              => $social_skype_link,
-			'social_instagram_link'          => $social_instagram_link,
-			'social_telegram_link'           => $social_telegram_link,
-			'social_whatsapp_link'           => $social_whatsapp_link,
+		'enable_social_icon'             => $enable_social_icon,
+		'social_icon_size'               => $social_icon_size,
+		'social_icon_layout'             => $social_icon_layout,
+		'social_link_new_window'         => $social_link_new_window,
+		'social_icon_color'              => $social_icon_color,
+		'social_icon_color_onhover'      => $social_icon_color_onhover,
+		'social_icon_bg'                 => $social_icon_bg,
+		'social_icon_bg_onhover'         => $social_icon_bg_onhover,
+		'social_facebook_link'           => $social_facebook_link,
+		'social_twitter_link'            => $social_twitter_link,
+		'social_linkedin_link'           => $social_linkedin_link,
+		'social_pinterest_link'          => $social_pinterest_link,
+		'social_digg_link'               => $social_digg_link,
+		'social_youtube_link'            => $social_youtube_link,
+		'social_flickr_link'             => $social_flickr_link,
+		'social_tumblr_link'             => $social_tumblr_link,
+		'social_skype_link'              => $social_skype_link,
+		'social_instagram_link'          => $social_instagram_link,
+		'social_telegram_link'           => $social_telegram_link,
+		'social_whatsapp_link'           => $social_whatsapp_link,
 
-			'Slidshow_image_1'               => $Slidshow_image_1,
-			'Slidshow_image_2'               => $Slidshow_image_2,
-			'Slidshow_image_3'               => $Slidshow_image_3,
-			'Slidshow_image_4'               => $Slidshow_image_4,
-			'Slidshow_image_5'               => $Slidshow_image_5,
-			'Slidshow_image_6'               => $Slidshow_image_6,
-			'Slidshow_image_label_1'         => $Slidshow_image_label_1,
-			'Slidshow_image_label_2'         => $Slidshow_image_label_2,
-			'Slidshow_image_label_3'         => $Slidshow_image_label_3,
-			'Slidshow_image_label_4'         => $Slidshow_image_label_4,
-			'Slidshow_image_label_5'         => $Slidshow_image_label_5,
-			'Slidshow_image_label_6'         => $Slidshow_image_label_6,
+		'Slidshow_image_1'               => $Slidshow_image_1,
+		'Slidshow_image_2'               => $Slidshow_image_2,
+		'Slidshow_image_3'               => $Slidshow_image_3,
+		'Slidshow_image_4'               => $Slidshow_image_4,
+		'Slidshow_image_5'               => $Slidshow_image_5,
+		'Slidshow_image_6'               => $Slidshow_image_6,
+		'Slidshow_image_label_1'         => $Slidshow_image_label_1,
+		'Slidshow_image_label_2'         => $Slidshow_image_label_2,
+		'Slidshow_image_label_3'         => $Slidshow_image_label_3,
+		'Slidshow_image_label_4'         => $Slidshow_image_label_4,
+		'Slidshow_image_label_5'         => $Slidshow_image_label_5,
+		'Slidshow_image_label_6'         => $Slidshow_image_label_6,
 
-			'site_key'                       => $site_key,
-			'secret_key'                     => $secret_key,
-			'login_enable_gcaptcha'          => $login_enable_gcaptcha,
-			'acl_gcaptcha_theme'             => $acl_gcaptcha_theme,
-		)
+		'site_key'                       => $site_key,
+		'secret_key'                     => $secret_key,
+		'login_enable_gcaptcha'          => $login_enable_gcaptcha,
+		'acl_gcaptcha_theme'             => $acl_gcaptcha_theme,
 	);
 
 	ignore_user_abort( true );
@@ -815,7 +839,7 @@ function acl_export_settings() {
 	header( 'Content-Disposition: attachment; filename=acl-settings-export-' . gmdate( 'm-d-Y' ) . '.json' );
 	header( 'Expires: 0' );
 
-	echo json_encode( esc_attr( $ACL_ALL_Settings ) );
+	echo wp_json_encode( $ACL_ALL_Settings );
 	exit;
 }
 add_action( 'admin_init', 'acl_export_settings' );
@@ -857,9 +881,24 @@ function acl_import_settings() {
 
 	$settings = json_decode( $c_settings, true );
 
-	$ACL_Settings = @unserialize( $settings );
+	if ( is_array( $settings ) ) {
+		$ACL_Settings = $settings;
+	} elseif ( is_string( $settings ) ) {
+		$ACL_Settings = @unserialize( $settings, array( 'allowed_classes' => false ) );
+		if ( false === $ACL_Settings ) {
+			// Backward compatibility for exports created when esc_attr() HTML-escaped serialized strings.
+			$decoded_settings = html_entity_decode( $settings, ENT_QUOTES, 'UTF-8' );
+			$ACL_Settings     = @unserialize( $decoded_settings, array( 'allowed_classes' => false ) );
+		}
+	} else {
+		$ACL_Settings = false;
+	}
 
-	$dashboard_status              = isset( $ACL_Settings['dashboard_status'] ) ? $ACL_Settings['dashboard_status'] : '';
+	if ( ! is_array( $ACL_Settings ) ) {
+		wp_die( esc_html__( 'Invalid settings file.', 'admin-custom-login' ) );
+	}
+
+	$dashboard_status              = ( isset( $ACL_Settings['dashboard_status'] ) && in_array( $ACL_Settings['dashboard_status'], array( 'enable', 'disable' ), true ) ) ? $ACL_Settings['dashboard_status'] : 'disable';
 	$top_bg_type                   = isset( $ACL_Settings['top_bg_type'] ) ? $ACL_Settings['top_bg_type'] : 'static-background-image';
 	$top_color                     = isset( $ACL_Settings['top_color'] ) ? $ACL_Settings['top_color'] : '#f9fad2';
 	$top_image                     = isset( $ACL_Settings['top_image'] ) ? $ACL_Settings['top_image'] : '';
@@ -917,7 +956,7 @@ function acl_import_settings() {
 	$show_remember_me_field        = isset( $ACL_Settings['show_remember_me_field'] ) ? $ACL_Settings['show_remember_me_field'] : 'yes';
 	$show_back_to_site_link        = isset( $ACL_Settings['show_back_to_site_link'] ) ? $ACL_Settings['show_back_to_site_link'] : 'yes';
 	$show_copyright_link_text      = isset( $ACL_Settings['show_copyright_link_text'] ) ? $ACL_Settings['show_copyright_link_text'] : 'yes';
-	$link_shadow_color             = isset( $ACL_Settings['link_shadow_color'] ) ? $ACL_Settings['link_shadow_color'] : '$ffffff';
+	$link_shadow_color             = isset( $ACL_Settings['link_shadow_color'] ) ? $ACL_Settings['link_shadow_color'] : '#ffffff';
 	$heading_font_style            = isset( $ACL_Settings['heading_font_style'] ) ? $ACL_Settings['heading_font_style'] : 'Open Sans';
 	$input_font_style              = isset( $ACL_Settings['input_font_style'] ) ? $ACL_Settings['input_font_style'] : 'Open Sans';
 	$link_font_style               = isset( $ACL_Settings['link_font_style'] ) ? $ACL_Settings['link_font_style'] : 'Open Sans';

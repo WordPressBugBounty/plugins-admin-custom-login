@@ -1725,7 +1725,6 @@ box-shadow:         0px 0px 5px rgba(82, 168, 236, 0.8);
 resize:vertical; 
 width:85%;
 border-radius: 0px;
-
 }
 
 /* Dropdown control */
@@ -1733,7 +1732,7 @@ border-radius: 0px;
     width:70%;
     position: relative;
     border: solid 2px #47CCE8;
-    line-height: 1.8;
+    line-height: 1.5;
     text-decoration: none;
     text-align: left;
 	font-size:16px;

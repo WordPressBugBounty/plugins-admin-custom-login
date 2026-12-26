@@ -2,8 +2,8 @@
 Contributors: weblizar
 Donate link: https://weblizar.com/
 Tags: admin login page, custom login page, custom admin login, custom login, customize wordpress login page
-Tested up to: 7.1
-Stable tag: 3.6.8
+Tested up to: 7.2
+Stable tag: 3.6.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -182,6 +182,21 @@ Please use WordPress [support forum](http://wordpress.org/support/plugin/admin-c
 
 For more information, see [Weblizar](http://www.weblizar.com/)
 
+3.6.9 - [26-12-2026]
+* Fixed: Import export setting.
+* Fixed: Social setting UI.
+* Fixed: Color picker loading.
+* Fixed: Show Remember Me Field setting.
+* Fixed: Enable Link shadow setting.
+* Fixed: Link shadow Color setting.
+* Fixed: Login Form Position floating and custom margin settings visibility.
+* Fixed: Login Form Background Effect saving and overlay CSS rendering.
+* Fixed: Login Form Settings Reset Default UI values, color pickers, and background image URL.
+* Fixed: Login Form Custom CSS escaping, username/password labels without icons, password reset message, and forceful redirect URL handling.
+* Fixed: Background Design dropdown persistence, slideshow option visibility, and No Background Save/Reset button display.
+* Fixed: Background Attachment CSS rendering on the login page when Background Stretch is disabled.
+* Fixed: Background Design Reset Default dialog trigger, color picker reset, stretch state, and image URLs.
+* Tested up to: 7.2
 
 3.6.8 - [11-09-2026]
 * Fixed: Minor bugs.

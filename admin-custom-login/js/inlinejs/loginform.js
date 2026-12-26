@@ -1,34 +1,22 @@
 
-//on load form floating
-var floatingform = login_object.login_form_position;
-if(floatingform == "default") {
-	jQuery( "#div-login-float" ).hide();
-	jQuery( "#div-login-custom" ).hide();
-}	
-if(floatingform == "lf_float_style") {
-	jQuery( "#div-login-float" ).show();
-	jQuery( "#div-login-custom" ).hide();
-}
-if(floatingform == "lf_customize_style") {
-	jQuery( "#div-login-float" ).hide();
-	jQuery( "#div-login-custom" ).show();	
+function toggleLoginPositionSections(position) {
+	if (position === "lf_float_style") {
+		jQuery("#div-login-float").removeClass("d-none").show();
+		jQuery("#div-login-custom").addClass("d-none").hide();
+	} else if (position === "lf_customize_style") {
+		jQuery("#div-login-float").addClass("d-none").hide();
+		jQuery("#div-login-custom").removeClass("d-none").show();
+	} else {
+		jQuery("#div-login-float, #div-login-custom").addClass("d-none").hide();
+	}
 }
 
+//on load form floating
+toggleLoginPositionSections(login_object.login_form_position);
+
 function form_position_change() {
-	var floatingformchange = jQuery( "#login_form_position option:selected" ).val();
-	
-	if(floatingformchange== "default") {
-		jQuery( "#div-login-float" ).hide();
-		jQuery( "#div-login-custom" ).hide();
-	}	
-	if(floatingformchange== "lf_float_style") {
-		jQuery( "#div-login-float" ).show();
-		jQuery( "#div-login-custom" ).hide();
-	}
-	if(floatingformchange== "lf_customize_style") {
-		jQuery( "#div-login-float" ).hide();
-		jQuery( "#div-login-custom" ).show();		
-	}
+	var floatingformchange = jQuery("#login_form_position option:selected").val();
+	toggleLoginPositionSections(floatingformchange);
 }
 
 function Acl_show_Image_2() {
@@ -54,12 +42,10 @@ jQuery(function() {
 
 
 	var login_form_opacity = login_object.login_form_opacity;
-	
-    if(login_form_opacity != ""){
-		jQuery( "#login-opacity-slider" ).slider("value",login_form_opacity);
-	}else{
-		login_form_opacity = "300";
-	}	
+	if(login_form_opacity === "" || login_form_opacity === undefined){
+		login_form_opacity = "10";
+	}
+	jQuery( "#login-opacity-slider" ).slider("value", login_form_opacity);
 	jQuery( "#login-opacity-text-box" ).val( jQuery( "#login-opacity-slider" ).slider( "value") );
 });
 
@@ -252,33 +238,7 @@ function loginbgchange() {
 
 function Custom_login_login(Action, id){
 	if(Action == "loginbgSave") {
-		(function() {
-		
-			var dlgtrigger = document.querySelector( '[data-dialog2]' ),
-			
-				somedialog = document.getElementById( dlgtrigger.getAttribute( 'data-dialog2' ) ),
-				// svg..
-				morphEl = somedialog.querySelector( '.morph-shape' ),
-				s = Snap( morphEl.querySelector( 'svg' ) ),
-				path = s.select( 'path' ),
-				steps = { 
-					open : morphEl.getAttribute( 'data-morph-open' ),
-					close : morphEl.getAttribute( 'data-morph-close' )
-				},
-				dlg = new DialogFx( somedialog, {
-					onOpenDialog : function( instance ) {
-						// animate path
-						setTimeout(function() {
-							path.stop().animate( { 'path' : steps.open }, 1500, mina.elastic );
-						}, 250 );
-					},
-					onCloseDialog : function( instance ) {
-						// animate path
-						path.stop().animate( { 'path' : steps.close }, 250, mina.easeout );
-					}
-				} );
-			dlgtrigger.addEventListener( 'click', dlg.toggle.bind(dlg) );
-		})();
+		initAclDialogTrigger('[data-dialog2]', 'data-dialog2');
 		var login_form_position  = jQuery( "#login_form_position option:selected" ).val();
 		var login_form_float = jQuery('input[name=login_form_float]:checked').val();
 		if (!login_form_float) {
@@ -377,6 +337,9 @@ function Custom_login_login(Action, id){
 			},
 			complete : function() {  },
 			success: function(data) {
+				if (data && data.indexOf('Not authorized') !== -1) {
+					return;
+				}
 				// Save message box open
 				jQuery(".dialog-button2").click();
 				// Function to close message box
@@ -402,32 +365,7 @@ function Custom_login_login(Action, id){
 	 
 	//on reset settings
 	if(Action == "loginbgReset") {
-		(function() {
-			var dlgtrigger = document.querySelector( '[data-dialog8]' ),
-			
-				somedialog = document.getElementById( dlgtrigger.getAttribute( 'data-dialog8' ) ),
-				// svg..
-				morphEl = somedialog.querySelector( '.morph-shape' ),
-				s = Snap( morphEl.querySelector( 'svg' ) ),
-				path = s.select( 'path' ),
-				steps = { 
-					open : morphEl.getAttribute( 'data-morph-open' ),
-					close : morphEl.getAttribute( 'data-morph-close' )
-				},
-				dlg = new DialogFx( somedialog, {
-					onOpenDialog : function( instance ) {
-						// animate path
-						setTimeout(function() {
-							path.stop().animate( { 'path' : steps.open }, 1500, mina.elastic );
-						}, 250 );
-					},
-					onCloseDialog : function( instance ) {
-						// animate path
-						path.stop().animate( { 'path' : steps.close }, 250, mina.easeout );
-					}
-				} );
-			dlgtrigger.addEventListener( 'click', dlg.toggle.bind(dlg) );
-		})();
+		initAclDialogTrigger('[data-dialog8]', 'data-dialog8');
 		
 		var PostData = "Action=" + Action ;
 		jQuery.ajax({
@@ -442,14 +380,21 @@ function Custom_login_login(Action, id){
 			},
 			complete : function() {  },
 			success: function(data) {
+				if (data && data.indexOf('Not authorized') !== -1) {
+					return;
+				}
 				// Show Background Image Option
-				jQuery(".no-login-bg").hide();
-				jQuery( "#div-login-bg-image" ).show();
+				jQuery("#select-login-bg").val('static-background-image').trigger('change');
+				loginbgchange();
 				
 				// Show Login Form Position
-				jQuery( "#div-login-float" ).hide();
-				jQuery( "#div-login-custom" ).hide();
-				jQuery("#login_form_position").val('login_form_float');
+				jQuery("#login_form_position").val('default');
+				toggleLoginPositionSections('default');
+				jQuery('input[name=login_form_float]').val(['center']);
+				jQuery("#button_left").slider("value", 100);
+				jQuery("#login_form_left").val(100);
+				jQuery("#button_top").slider("value", 100);
+				jQuery("#login_form_top").val(100);
 				
 				//login Background Effect
 				 jQuery("#login_bg_color_overlay").val('pattern-1');
@@ -462,54 +407,51 @@ function Custom_login_login(Action, id){
 				//login Background Position 
 				 jQuery("#login_bg_position").val('left top'); 
 				 
-				//Enable Login From Shadow
-				jQuery(document).ready( function() {
-					jQuery('input[name=enable_form_shadow]').val(['yes']);
-					// Message Display Above Login Form
-					jQuery("#log_form_above_msg").val(''); 
-					jQuery("#login_pass_reset_msg").val(''); 
+				//Enable Login From Shadow & Language Switcher
+				jQuery('input[name=enable_form_shadow]').val(['yes']);
+				jQuery('input[name=enable_form_language_switcher]').val(['yes']);
+				// Message Display Above Login Form
+				jQuery("#log_form_above_msg").val(''); 
+				jQuery("#login_pass_reset_msg").val(''); 
 
-					jQuery("#login_custom_css").val(''); 
-					
-					// Tagline Message Display Below Login Form
-					jQuery("#tagline_msg").val(''); 
-					//login Redirect  User
-					jQuery("#login_redirect_user").val(''); 
+				jQuery("#login_custom_css").val(''); 
+				
+				// Tagline Message Display Below Login Form
+				jQuery("#tagline_msg").val(''); 
+				//login Redirect User
+				jQuery("#login_redirect_user").val(''); 
 
-					jQuery("#login_force_redirect_url").val("/wp-login.php");
-					// Username label text
-					jQuery("#user_cust_lbl").val('Type Username or Email');
-					// Password label text
-					jQuery("#pass_cust_lbl").val('Type Password'); 
-				});
+				jQuery("#login_force_redirect_url").val(login_object.default_force_redirect_url || '/wp-login.php');
+				// Username & Password labels and placeholders
+				jQuery("#label_username").val('Username / Email');
+				jQuery("#label_password").val('Password');
+				jQuery("#label_loginButton").val('Log In');
+				jQuery("#user_cust_lbl").val('Type Username or Email');
+				jQuery("#pass_cust_lbl").val('Type Password'); 
 				
 				//Login Image
-				document.getElementById("login_bg_image").value ="images/3d-background.jpg";
-				// Login From Background Color
-				jQuery("#td-login-background-color a.wp-color-result").closest("a").css({"background-color": "#1e73be"});
-				// Login From Border Color
-				jQuery("#td-login-Border-color a.wp-color-result").closest("a").css({"background-color": "#0069A0"});
-				// Login From Shadow Color
-				jQuery("#login_shadow_color a.wp-color-result").closest("a").css({"background-color": "#C8C8C8"});	
+				document.getElementById("login_bg_image").value = login_object.default_bg_image || '';
+				// Login Form Colors
+				jQuery("#login-background-color").wpColorPicker("color", "#1e73be");
+				jQuery("#login-Border-color").wpColorPicker("color", "#0069A0");
+				jQuery("#login_shadow_color").wpColorPicker("color", "#C8C8C8");
+				jQuery("#login-msg-font-color").wpColorPicker("color", "#000000");
+				jQuery("#login-tagline-text-color").wpColorPicker("color", "#ffffff");
+				jQuery("#login-tagline-link-color").wpColorPicker("color", "#f00");
 
-				// Login Message Font Color
-				jQuery("#td-login-msg-font-color a.wp-color-result").closest("a").css({"background-color": "#ffffff"});	
-				jQuery("#td-login-tagline-text-color a.wp-color-result").closest("a").css({"background-color": "#ffffff"});	
-				jQuery("#td-login-tagline-link-color a.wp-color-result").closest("a").css({"background-color": "#f00"});	
-
-				jQuery( "#login-opacity-slider" ).slider("value",10);
+				jQuery( "#login-opacity-slider" ).slider("value", 10);
 				jQuery( "#login-opacity-text-box" ).val( jQuery( "#login-opacity-slider" ).slider( "value") );
 				
-				jQuery( "#button-size-slider4" ).slider("value",520);
+				jQuery( "#button-size-slider4" ).slider("value", 358);
 				jQuery( "#login-width-text-box" ).val( jQuery( "#button-size-slider4" ).slider( "value") );
 				
-				jQuery( "#button-size-slider5" ).slider("value",10 );
+				jQuery( "#button-size-slider5" ).slider("value", 10);
 				jQuery( "#login-Radius-text-box" ).val( jQuery( "#button-size-slider5" ).slider( "value") );
 				
-				jQuery( "#button-size-slider6" ).slider("value",4 );
+				jQuery( "#button-size-slider6" ).slider("value", 4);
 				jQuery( "#login-thickness-text-box" ).val( jQuery( "#button-size-slider6" ).slider( "value") );
 
-				jQuery( "#button-msg-font-resizer" ).slider("value",16 );
+				jQuery( "#button-msg-font-resizer" ).slider("value", 16);
 				jQuery( "#login-msg-text-size" ).val( jQuery( "#button-msg-font-resizer" ).slider( "value") );
 				// Reset message box open
 				jQuery(".dialog-button8").click();
@@ -522,34 +464,39 @@ function Custom_login_login(Action, id){
 	}
 }
 
+function initAclDialogTrigger(selector, attrName) {
+	var dlgtrigger = document.querySelector(selector);
+	if (!dlgtrigger || dlgtrigger.dataset.aclDialogBound === '1') {
+		return;
+	}
+	dlgtrigger.dataset.aclDialogBound = '1';
+	var somedialog = document.getElementById(dlgtrigger.getAttribute(attrName));
+	if (!somedialog) {
+		return;
+	}
+	var morphEl = somedialog.querySelector('.morph-shape'),
+		s = Snap(morphEl.querySelector('svg')),
+		path = s.select('path'),
+		steps = {
+			open: morphEl.getAttribute('data-morph-open'),
+			close: morphEl.getAttribute('data-morph-close')
+		},
+		dlg = new DialogFx(somedialog, {
+			onOpenDialog: function() {
+				setTimeout(function() {
+					path.stop().animate({ 'path': steps.open }, 1500, mina.elastic);
+				}, 250);
+			},
+			onCloseDialog: function() {
+				path.stop().animate({ 'path': steps.close }, 250, mina.easeout);
+			}
+		});
+	dlgtrigger.addEventListener('click', dlg.toggle.bind(dlg));
+}
+
 function Custom_login_social(Action, id){
 	if(Action == "socialSave") {
-		(function() {
-			var dlgtrigger = document.querySelector( '[data-dialog5]' ),
-
-				somedialog = document.getElementById( dlgtrigger.getAttribute( 'data-dialog5' ) ),
-				// svg..
-				morphEl = somedialog.querySelector( '.morph-shape' ),
-				s = Snap( morphEl.querySelector( 'svg' ) ),
-				path = s.select( 'path' ),
-				steps = { 
-					open : morphEl.getAttribute( 'data-morph-open' ),
-					close : morphEl.getAttribute( 'data-morph-close' )
-				},
-				dlg = new DialogFx( somedialog, {
-					onOpenDialog : function( instance ) {
-						// animate path
-						setTimeout(function() {
-							path.stop().animate( { 'path' : steps.open }, 1500, mina.elastic );
-						}, 250 );
-					},
-					onCloseDialog : function( instance ) {
-						// animate path
-						path.stop().animate( { 'path' : steps.close }, 250, mina.easeout );
-					}
-				} );
-			dlgtrigger.addEventListener( 'click', dlg.toggle.bind(dlg) );
-		})();
+		initAclDialogTrigger('[data-dialog5]', 'data-dialog5');
 		//enable disable
 		var enable_social_icon = jQuery( "#enable_social_icon option:selected" ).val();
 
@@ -589,15 +536,11 @@ function Custom_login_social(Action, id){
 		var social_telegram_link = jQuery("#telegram-link").val();
 		var social_whatsapp_link = jQuery("#whatsapp-link").val();
 
-		//console.log(social_link_new_window);
-
-		var PostData = "Action=" + Action + "&enable_social_icon=" + enable_social_icon + "&social_icon_size=" + social_icon_size + "&social_icon_layout=" + social_icon_layout + "&social_link_new_window=" + social_link_new_window + "&social_icon_color=" + social_icon_color + "&social_icon_color_onhover=" + social_icon_color_onhover + "&social_icon_bg=" + social_icon_bg  + "&social_icon_bg_onhover=" + social_icon_bg_onhover + "&social_facebook_link=" + social_facebook_link + "&social_twitter_link=" + social_twitter_link + "&social_linkedin_link=" + social_linkedin_link + "&social_pinterest_link=" + social_pinterest_link + "&social_digg_link=" + social_digg_link + "&social_youtube_link=" + social_youtube_link + "&social_flickr_link=" + social_flickr_link + "&social_tumblr_link=" + social_tumblr_link + "&social_skype_link=" + social_skype_link + "&social_instagram_link=" + social_instagram_link + "&social_telegram_link=" + social_telegram_link + "&social_whatsapp_link=" + social_whatsapp_link;
 		jQuery.ajax({
 			dataType : 'html',
 			type: 'POST',
 			url : location.href,
 			cache: false,
-			//data : PostData,
 			data: {
 				nonce_ajax : WEBLIZARADMINNONCE.adminsecurity,
 				Action : Action,
@@ -647,40 +590,13 @@ function Custom_login_social(Action, id){
 		document.getElementById('dialog-close-button6').disabled = true; 
 	});
 	if(Action == "socialReset") {
-		(function() {
-			var dlgtrigger = document.querySelector( '[data-dialog6]' ),
-
-				somedialog = document.getElementById( dlgtrigger.getAttribute( 'data-dialog6' ) ),
-				// svg..
-				morphEl = somedialog.querySelector( '.morph-shape' ),
-				s = Snap( morphEl.querySelector( 'svg' ) ),
-				path = s.select( 'path' ),
-				steps = { 
-					open : morphEl.getAttribute( 'data-morph-open' ),
-					close : morphEl.getAttribute( 'data-morph-close' )
-				},
-				dlg = new DialogFx( somedialog, {
-					onOpenDialog : function( instance ) {
-						// animate path
-						setTimeout(function() {
-							path.stop().animate( { 'path' : steps.open }, 1500, mina.elastic );
-						}, 250 );
-					},
-					onCloseDialog : function( instance ) {
-						// animate path
-						path.stop().animate( { 'path' : steps.close }, 250, mina.easeout );
-					}
-				} );
-			dlgtrigger.addEventListener( 'click', dlg.toggle.bind(dlg) );
-		})();
+		initAclDialogTrigger('[data-dialog6]', 'data-dialog6');
 		
-		var PostData = "Action=" + Action ;
 		jQuery.ajax({
 			dataType : 'html',
 			type: 'POST',
 			url : location.href,
 			cache: false,
-			//data : PostData,
 			data: {
 				nonce_ajax : WEBLIZARADMINNONCE.adminsecurity,
 				Action : Action,
@@ -688,33 +604,27 @@ function Custom_login_social(Action, id){
 			complete : function() {  },
 			success: function(data) {
 				jQuery("#enable_social_icon").val('outer');
-
-				jQuery(document).ready( function() {
-					jQuery('input[name=social_size]').val(['mediam']);
-				});
+				jQuery('input[name=social_size]').val(['mediam']);
+				jQuery('input[name=social_layout]').val(['rectangle']);
+				jQuery('input[name=social_link_new_window]').val(['yes']);
 				
-				jQuery(document).ready( function() {
-					jQuery('input[name=social_layout]').val(['rectangle']);
-				});
+				jQuery("#social-icon-color").wpColorPicker("color", "#ffffff");
+				jQuery("#social-icon-color-onhover").wpColorPicker("color", "#1e73be");
+				jQuery("#social-bg-color").wpColorPicker("color", "#1e73be");
+				jQuery("#social-bg-color-onhover").wpColorPicker("color", "#ffffff");
 				
-				jQuery("#social-icon-color a.wp-color-result").closest("a").css({"background-color": "#ffffff"});
-				jQuery("#social-icon-color-onhover a.wp-color-result").closest("a").css({"background-color": "#1e73be"});
-				jQuery("#social-bg-color a.wp-color-result").closest("a").css({"background-color": "#1e73be"});
-				jQuery("#social-bg-color-onhover a.wp-color-result").closest("a").css({"background-color": "#ffffff"});
-				
-				document.getElementById("facebook-link").value ="http://facebook.com";
-				document.getElementById("twitter-link").value ="https://twitter.com/";
-				document.getElementById("linkedin-link").value ="https://in.linkedin.com/";
-				document.getElementById("google-plus-link").value ="http://plus.google.com";
-				document.getElementById("pinterest-link").value ="https://in.pinterest.com/";
-				document.getElementById("digg-link").value ="https://digg.com/";
-				document.getElementById("youtube-link").value ="https://youtube.com/";
-				document.getElementById("flickr-link").value ="https://flickr.com/";
-				document.getElementById("tumblr-link").value ="https://tumblr.com/";
-				document.getElementById("skype-link").value ="https://skype.com/";
-				document.getElementById("instagram-link").value ="https://instagram.com/";
-				document.getElementById("telegram-link").value ="https://telegram.org/";
-				document.getElementById("whatsapp-link").value ="https://www.whatsapp.com/";
+				jQuery("#facebook-link").val("http://facebook.com");
+				jQuery("#twitter-link").val("https://twitter.com/");
+				jQuery("#linkedin-link").val("");
+				jQuery("#pinterest-link").val("");
+				jQuery("#digg-link").val("");
+				jQuery("#youtube-link").val("https://youtube.com/");
+				jQuery("#flickr-link").val("https://flickr.com/");
+				jQuery("#tumblr-link").val("");
+				jQuery("#skype-link").val("");
+				jQuery("#instagram-link").val("https://instagram.com/");
+				jQuery("#telegram-link").val("https://telegram.org/");
+				jQuery("#whatsapp-link").val("https://whatsapp.com/");
 				// Save message box open
 				jQuery(".dialog-button6").click();
 				// Function to close message box

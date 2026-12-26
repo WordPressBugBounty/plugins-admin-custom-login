@@ -322,6 +322,12 @@ function Custom_login_text(Action, id){
 				
 				document.getElementById("user-input-icon").value ='fa-user';
 				document.getElementById("password-input-icon").value ='fa-key';
+
+				jQuery("#enable_Link_shadow1").prop("checked", true);
+				jQuery("#show_remember_me_field1").prop("checked", true);
+				jQuery("#show_back_to_site_link1").prop("checked", true);
+				jQuery("#show_copyright_link_text1").prop("checked", true);
+				jQuery("#enable_inputbox_icon1").prop("checked", true);
 				// Reset message box open
 				jQuery(".dialog-button9").click();
 				// Function to close message box

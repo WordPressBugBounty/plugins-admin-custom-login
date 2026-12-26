@@ -29,10 +29,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 				<tr class="radio-span">
 					<td>
 						<span>
-							<input type="radio" name="dashboard_status" value="disable" id="dashboard_status1" <?php if($dashboard_status == "disable") echo esc_attr("checked"); ?> />&nbsp;<label for="dashboard_status1"><?php esc_html_e('Disable', 'admin-custom-login')?></label><br>
+							<input type="radio" name="dashboard_status" value="disable" id="dashboard_status1" <?php if($dashboard_status === "disable") echo esc_attr("checked"); ?> />&nbsp;<label for="dashboard_status1"><?php esc_html_e('Disable', 'admin-custom-login')?></label><br>
 						</span>
 						<span>
-							<input type="radio" name="dashboard_status" value="enable" id="dashboard_status2" <?php if($dashboard_status == "enable") echo esc_attr("checked");?> />&nbsp;<label for="dashboard_status2"><?php esc_html_e('Enable', 'admin-custom-login')?></label><br>
+							<input type="radio" name="dashboard_status" value="enable" id="dashboard_status2" <?php if($dashboard_status === "enable") echo esc_attr("checked");?> />&nbsp;<label for="dashboard_status2"><?php esc_html_e('Enable', 'admin-custom-login')?></label><br>
 						</span>
 					</td>
 				</tr>
